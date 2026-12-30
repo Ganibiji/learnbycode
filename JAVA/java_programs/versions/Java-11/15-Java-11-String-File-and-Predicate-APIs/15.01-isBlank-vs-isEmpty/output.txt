@@ -1,0 +1,5 @@
+length=0 isEmpty=true  isBlank=true  trimEmpty=true
+length=3 isEmpty=false isBlank=true  trimEmpty=true
+length=2 isEmpty=false isBlank=true  trimEmpty=true
+length=1 isEmpty=false isBlank=true  trimEmpty=false
+length=3 isEmpty=false isBlank=false trimEmpty=false

@@ -1,0 +1,2 @@
+saw the stop flag
+volatile count = 160965 (updates are lost)

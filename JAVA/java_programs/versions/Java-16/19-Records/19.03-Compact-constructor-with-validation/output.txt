@@ -1,0 +1,4 @@
+Email[address=asha@acme.com]
+true
+invalid email: nope
+NPE: address

@@ -1,0 +1,4 @@
+query for anonymous
+query for asha
+bound after scope: false
+not bound here

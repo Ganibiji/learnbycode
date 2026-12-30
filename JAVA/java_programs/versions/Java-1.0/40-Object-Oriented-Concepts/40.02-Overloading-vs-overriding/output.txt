@@ -1,0 +1,2 @@
+Laser.print(Object)
+Printer.print(String)

@@ -1,0 +1,3 @@
+worker gave up
+hold count 1
+main got the lock

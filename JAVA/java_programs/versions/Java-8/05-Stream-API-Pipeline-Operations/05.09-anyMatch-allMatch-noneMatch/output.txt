@@ -1,0 +1,13 @@
+  checking 1
+  checking 2
+any  true
+  checking 1
+  checking 2
+all  false
+  checking 1
+  checking 2
+  checking 3
+none true
+empty any  false
+empty all  true
+empty none true

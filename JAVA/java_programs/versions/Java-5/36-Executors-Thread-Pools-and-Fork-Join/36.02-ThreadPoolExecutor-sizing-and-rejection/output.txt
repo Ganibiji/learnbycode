@@ -1,0 +1,5 @@
+task 1 accepted, threads=1 queued=0
+task 2 accepted, threads=1 queued=1
+task 3 accepted, threads=2 queued=1
+task 4 rejected
+completed 3

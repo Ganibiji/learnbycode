@@ -1,0 +1,4 @@
+Plugin initialised by Isolating
+Plugin initialised by Isolating
+same name: true
+same class: false

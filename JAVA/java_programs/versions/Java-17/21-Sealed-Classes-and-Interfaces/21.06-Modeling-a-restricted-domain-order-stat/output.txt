@@ -1,0 +1,4 @@
+Draft[]
+Paid[paymentRef=P42]
+Shipped[tracking=TRK-P42]
+cannot ship from Cancelled[reason=out of stock]

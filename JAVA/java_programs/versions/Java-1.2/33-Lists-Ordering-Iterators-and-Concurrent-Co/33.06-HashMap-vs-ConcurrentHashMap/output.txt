@@ -1,0 +1,2 @@
+HashMap:           89847 (usually less than 100000)
+ConcurrentHashMap: 100000

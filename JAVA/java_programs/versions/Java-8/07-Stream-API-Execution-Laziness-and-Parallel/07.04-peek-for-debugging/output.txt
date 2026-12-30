@@ -1,0 +1,6 @@
+kept:   three
+mapped: THREE
+kept:   four
+mapped: FOUR
+[THREE, FOUR]
+3

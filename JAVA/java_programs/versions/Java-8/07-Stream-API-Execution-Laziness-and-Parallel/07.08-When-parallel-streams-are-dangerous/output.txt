@@ -1,0 +1,3 @@
+10000 items, in order: true
+subtraction agrees: false
+abcdefgh

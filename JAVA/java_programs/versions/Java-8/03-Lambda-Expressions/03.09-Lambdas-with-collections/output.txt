@@ -1,0 +1,4 @@
+PEN BOOK BAG PEN 
+{BAG=1, BOOK=1, PEN=2}
+{3=[PEN, BAG, PEN], 4=[BOOK]}
+{PEN=20}

@@ -1,0 +1,3 @@
+null
+cannot install a SecurityManager
+isolate untrusted code with processes or containers instead

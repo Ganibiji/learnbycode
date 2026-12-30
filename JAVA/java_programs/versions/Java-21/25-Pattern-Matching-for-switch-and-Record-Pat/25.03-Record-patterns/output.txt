@@ -1,0 +1,4 @@
+on the diagonal at 2
+point 0,1
+on the diagonal at 0
+not a point

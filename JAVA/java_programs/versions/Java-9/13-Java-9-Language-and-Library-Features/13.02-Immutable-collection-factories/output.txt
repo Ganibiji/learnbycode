@@ -1,0 +1,7 @@
+[a, b, c] [1] {x=1} {k1=1, k2=2}
+add -> UnsupportedOperationException
+set -> UnsupportedOperationException
+null element -> NullPointerException
+duplicate in Set.of -> IllegalArgumentException
+duplicate key -> IllegalArgumentException
+copy [p], view [p, q]

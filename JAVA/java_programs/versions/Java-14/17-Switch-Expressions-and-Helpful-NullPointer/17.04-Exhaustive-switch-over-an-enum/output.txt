@@ -1,0 +1,5 @@
+NEW -> collect payment
+PAID -> pack
+SHIPPED -> await delivery
+CANCELLED -> refund
+null selector still throws NPE

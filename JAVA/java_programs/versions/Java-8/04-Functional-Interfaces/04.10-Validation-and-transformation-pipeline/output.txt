@@ -1,0 +1,2 @@
+Account[username=asha, region=IN]
+Rejected: [email must contain @, age must be 18+, country required]

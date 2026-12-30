@@ -1,0 +1,5 @@
+null
+1
+{k=11}
+ConcurrentHashMap rejects null
+consumed sum 15

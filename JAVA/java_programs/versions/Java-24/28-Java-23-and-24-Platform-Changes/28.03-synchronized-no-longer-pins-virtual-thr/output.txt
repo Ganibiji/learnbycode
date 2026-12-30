@@ -1,0 +1,1 @@
+1000 synchronized blocking tasks in 181 ms on Java 25

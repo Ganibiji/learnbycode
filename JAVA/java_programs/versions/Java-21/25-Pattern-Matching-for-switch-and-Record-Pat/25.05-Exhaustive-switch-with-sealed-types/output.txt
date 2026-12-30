@@ -1,0 +1,4 @@
+Card[last4=4242, international=true] fee=30.0
+Card[last4=1111, international=false] fee=20.0
+Upi[id=asha@bank] fee=0.0
+Cash[] fee=10.0

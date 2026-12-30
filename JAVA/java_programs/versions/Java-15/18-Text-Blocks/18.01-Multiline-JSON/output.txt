@@ -1,0 +1,6 @@
+{
+  "user": "asha",
+  "active": true,
+  "roles": ["admin", "dev"]
+}
+5 lines

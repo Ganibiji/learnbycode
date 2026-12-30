@@ -1,0 +1,6 @@
+apple   hashCode=93029210    bucket=1
+banana  hashCode=-1396355227 bucket=0
+cherry  hashCode=-1361513063 bucket=1
+Aa      hashCode=2112        bucket=0
+BB      hashCode=2112        bucket=0
+Aa and BB collide: true

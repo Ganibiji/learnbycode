@@ -1,0 +1,5 @@
+takeWhile [2, 4, 6]
+dropWhile [9, 8, 2]
+filter    [2, 4, 6, 8, 2]
+[100, 50, 25, 12]
+[Host: a, Type: json]

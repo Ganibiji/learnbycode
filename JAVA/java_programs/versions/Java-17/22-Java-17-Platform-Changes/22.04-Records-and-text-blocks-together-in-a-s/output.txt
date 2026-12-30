@@ -1,0 +1,7 @@
+{
+  "count": 2,
+  "items": [
+    {"name":"Asha","dept":"IT","salary":90},
+    {"name":"Ben","dept":"HR","salary":60}
+  ]
+}

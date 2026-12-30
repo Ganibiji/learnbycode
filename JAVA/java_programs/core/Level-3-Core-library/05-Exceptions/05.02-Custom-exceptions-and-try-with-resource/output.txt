@@ -1,0 +1,3 @@
+open
+closed
+short by 50

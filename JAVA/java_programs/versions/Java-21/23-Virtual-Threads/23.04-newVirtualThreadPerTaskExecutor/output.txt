@@ -1,0 +1,3 @@
+sum of squares = 55
+fast replica
+all tasks finished

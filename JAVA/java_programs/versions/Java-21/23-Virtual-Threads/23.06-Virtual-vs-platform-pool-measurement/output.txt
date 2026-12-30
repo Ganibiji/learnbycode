@@ -1,0 +1,4 @@
+I/O  fixed(100): 1341 ms
+I/O  virtual:    112 ms
+CPU  fixed(56): 177 ms
+CPU  virtual:    36 ms

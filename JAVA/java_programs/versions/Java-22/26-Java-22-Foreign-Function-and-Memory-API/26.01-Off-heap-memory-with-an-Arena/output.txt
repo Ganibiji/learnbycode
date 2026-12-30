@@ -1,0 +1,4 @@
+20 bytes, third = 20
+100
+out of bounds caught
+use after free caught

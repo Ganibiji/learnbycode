@@ -1,0 +1,4 @@
+outer user
+inner admin
+outer again user
+handled as user

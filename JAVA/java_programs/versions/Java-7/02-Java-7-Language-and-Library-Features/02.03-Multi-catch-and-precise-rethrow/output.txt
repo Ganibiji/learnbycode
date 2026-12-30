@@ -1,0 +1,5 @@
+loaded
+log: file missing
+handled IOException
+log: database down
+handled SQLException

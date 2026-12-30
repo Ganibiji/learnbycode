@@ -1,0 +1,2 @@
+leaked listeners: 1000
+after unsubscribing: 0

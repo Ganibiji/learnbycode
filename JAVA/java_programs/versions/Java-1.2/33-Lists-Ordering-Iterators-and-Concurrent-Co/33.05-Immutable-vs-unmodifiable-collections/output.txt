@@ -1,0 +1,3 @@
+view [a, b] copy [a]
+[x!]
+view rejects writes

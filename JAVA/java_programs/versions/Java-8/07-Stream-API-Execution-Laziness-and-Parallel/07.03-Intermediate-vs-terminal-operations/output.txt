@@ -1,0 +1,3 @@
+after map:     []
+count = 3, effects = []
+after forEach: [mapped 1, mapped 2, mapped 3]

@@ -1,0 +1,5 @@
+nothing
+affirmative
+null or other
+number
+NPE: default alone does not match null

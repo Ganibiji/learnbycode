@@ -1,0 +1,4 @@
+Money[amount=500, currency=INR]
+Money[amount=20, currency=USD]
+Money[amount=0, currency=INR]
+Range[low=3, high=9]

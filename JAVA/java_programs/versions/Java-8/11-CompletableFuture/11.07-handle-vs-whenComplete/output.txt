@@ -1,0 +1,5 @@
+recovered
+log: value=ok error=null
+ok
+log failure: y
+still failed downstream

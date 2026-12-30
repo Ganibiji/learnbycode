@@ -1,0 +1,7 @@
+margin.at.content|
+..two.extra|
+
+....closing.delimiter.moved.left|
+
+no.trailing.newline
+...indented.by.method|

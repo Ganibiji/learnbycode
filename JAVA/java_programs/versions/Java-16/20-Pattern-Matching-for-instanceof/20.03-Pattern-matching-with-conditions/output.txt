@@ -1,0 +1,4 @@
+long string pattern
+no match for ab
+positive even 8
+no match for -8

@@ -1,0 +1,6 @@
+Email receipt for A-1
+Audit 250.0
+Reserve stock for A-1
+Email receipt for A-2
+listener failed: fraud service down
+Reserve stock for A-2

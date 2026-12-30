@@ -1,0 +1,4 @@
+North ac 1
+North tv 5
+South tv 5
+total 11

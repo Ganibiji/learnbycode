@@ -1,0 +1,2 @@
+deadlocked threads: 2
+fix: every thread locks in the same order, or use tryLock with a timeout

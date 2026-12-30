@@ -1,0 +1,3 @@
+cast gives the lambda a type
+9
+var is a reserved type name, not a keyword

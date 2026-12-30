@@ -1,0 +1,6 @@
+created, nothing loaded yet
+loading configuration...
+timeout=30
+timeout=30
+debug message
+true

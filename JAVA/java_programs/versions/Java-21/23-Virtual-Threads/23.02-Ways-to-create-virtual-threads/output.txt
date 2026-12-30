@@ -1,0 +1,5 @@
+hello from ''
+hello from 'builder-thread'
+hello from 'worker-1'
+hello from 'worker-2'
+executor uses virtual threads: true

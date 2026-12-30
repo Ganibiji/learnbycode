@@ -1,0 +1,3 @@
+priority queue
+larger than 1 GB
+half load

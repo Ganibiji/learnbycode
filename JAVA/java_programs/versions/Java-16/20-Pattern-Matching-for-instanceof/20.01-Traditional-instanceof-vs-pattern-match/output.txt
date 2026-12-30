@@ -1,0 +1,6 @@
+int 42
+int 42
+string of 4
+array of 3
+other Double
+null

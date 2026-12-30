@@ -1,0 +1,5 @@
+int a = 6 * 7  =>  REJECTED
+int square(int n) { return n * n; }  =>  VALID
+square(a)  =>  REJECTED
+String s = "java".repeat(2)  =>  REJECTED
+int broken = "text"  =>  REJECTED

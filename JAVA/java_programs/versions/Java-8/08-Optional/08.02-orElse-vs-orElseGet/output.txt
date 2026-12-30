@@ -1,0 +1,8 @@
+orElse on a present value:
+  loadDefault() executed
+cached
+orElseGet on a present value:
+cached
+orElseGet on empty:
+  loadDefault() executed
+default

@@ -1,0 +1,3 @@
+File readable=true writable=true
+Socket readable=true writable=false
+Console readable=false writable=true

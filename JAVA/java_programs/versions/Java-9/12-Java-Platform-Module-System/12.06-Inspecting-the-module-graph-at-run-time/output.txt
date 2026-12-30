@@ -1,0 +1,7 @@
+java.base
+java.sql
+my module is named: false
+java.base [MANDATED]
+java.logging [TRANSITIVE]
+java.transaction.xa [TRANSITIVE]
+java.xml [TRANSITIVE]

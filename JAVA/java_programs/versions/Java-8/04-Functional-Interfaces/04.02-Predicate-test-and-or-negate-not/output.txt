@@ -1,0 +1,5 @@
+test adult      [Asha, Chen, Dia]
+and             [Asha, Dia]
+or              [Asha, Bala]
+Predicate.not   [Chen]
+isEqual: true

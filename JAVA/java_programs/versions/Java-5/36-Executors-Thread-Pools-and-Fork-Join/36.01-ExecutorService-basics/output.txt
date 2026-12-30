@@ -1,0 +1,4 @@
+42
+abc
+cause: boom
+true

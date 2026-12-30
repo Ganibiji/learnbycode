@@ -1,0 +1,3 @@
+during super(): null
+constructor sees initialised
+cleaner ran: true

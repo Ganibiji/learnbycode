@@ -1,0 +1,5 @@
+[]
+cba
+Point[x=2, y=3]
+2 String[]
+[1, 2, 3]

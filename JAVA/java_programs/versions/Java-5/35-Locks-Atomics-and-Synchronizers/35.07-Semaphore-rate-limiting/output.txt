@@ -1,0 +1,5 @@
+request 1 admitted
+request 2 admitted
+request 3 rejected (HTTP 429)
+request 4 rejected (HTTP 429)
+after release, available = 1

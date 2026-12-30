@@ -1,0 +1,6 @@
+name	qty
+pen  
+ink	many "quoted" words
+triple: """
+this long sentence is written on two source lines but is one line at run time
+2 5

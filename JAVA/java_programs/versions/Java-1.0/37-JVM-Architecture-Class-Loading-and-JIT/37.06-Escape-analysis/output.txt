@@ -1,0 +1,6 @@
+round 1 allocated KB: 6638
+round 2 allocated KB: 4415
+round 3 allocated KB: 191
+round 4 allocated KB: 0
+round 5 allocated KB: 0
+round 6 allocated KB: 0

@@ -1,0 +1,3 @@
+By salary: [Ravi, John, Meena, Asha]
+By name:   [Asha, John, Meena, Ravi]
+Dept/pay:  [John, Ravi, Asha, Meena]

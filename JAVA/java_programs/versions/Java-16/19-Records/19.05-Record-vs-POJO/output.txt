@@ -1,0 +1,4 @@
+PersonPojo[name=Asha, age=30]
+Person[name=Asha, age=30]
+true
+true

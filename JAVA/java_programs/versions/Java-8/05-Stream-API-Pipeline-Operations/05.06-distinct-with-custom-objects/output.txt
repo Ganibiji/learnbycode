@@ -1,0 +1,4 @@
+2
+1
+Contact[name=Asha, email=a@x]
+Contact[name=Ben, email=b@x]

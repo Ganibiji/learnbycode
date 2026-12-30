@@ -1,0 +1,4 @@
+Savings: savings
+Premium: premium current
+PartnerWallet: external
+Account: plain account

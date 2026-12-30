@@ -1,0 +1,6 @@
+data
+data
+0
+0
+never return null where Optional is declared
+9

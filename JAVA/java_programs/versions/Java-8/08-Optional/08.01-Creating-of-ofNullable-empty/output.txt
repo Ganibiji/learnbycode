@@ -1,0 +1,7 @@
+Optional[java]
+Optional.empty
+Optional[jdk]
+false
+Optional.of(null) throws NPE
+hello asha
+nothing there

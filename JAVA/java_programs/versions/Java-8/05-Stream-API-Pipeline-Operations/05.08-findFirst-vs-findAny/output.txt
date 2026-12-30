@@ -1,0 +1,3 @@
+findFirst: apple
+parallel findFirst: 501
+parallel findAny returned a match: true

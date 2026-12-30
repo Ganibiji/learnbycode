@@ -1,0 +1,13 @@
+compile-time constant
+--- new Child()
+Parent static init
+Child static init
+Parent instance block
+Parent constructor
+Child instance block
+Child constructor
+--- second instance
+Parent instance block
+Parent constructor
+Child instance block
+Child constructor

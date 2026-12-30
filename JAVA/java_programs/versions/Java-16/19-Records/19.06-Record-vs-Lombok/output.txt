@@ -1,0 +1,2 @@
+User[name=Asha, city=Pune, active=true]
+User[name=Ben, city=unknown, active=false]

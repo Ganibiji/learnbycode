@@ -1,0 +1,5 @@
+'A' vowel
+' ' space
+'7' digit
+'z' other
+stopped

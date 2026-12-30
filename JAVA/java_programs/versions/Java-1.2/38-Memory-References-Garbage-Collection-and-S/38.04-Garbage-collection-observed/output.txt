@@ -1,0 +1,4 @@
+G1 Young Generation: collections=3 time=16ms
+G1 Concurrent GC: collections=0 time=0ms
+G1 Old Generation: collections=0 time=0ms
+survivors: 100

@@ -1,0 +1,2 @@
+inheritance counted 6
+composition counted 3

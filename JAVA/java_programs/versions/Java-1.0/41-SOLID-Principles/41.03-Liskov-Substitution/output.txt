@@ -1,0 +1,4 @@
+Rectangle: 20
+Square:    16 (broken promise)
+Rect[w=5, h=4] 20
+Sq[side=4] 16

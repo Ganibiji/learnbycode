@@ -1,0 +1,6 @@
+[-3] negative
+[0] zero
+[9] positive
+[  ] blank text
+[hi] text
+[c] unknown

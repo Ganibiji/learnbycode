@@ -1,0 +1,5 @@
+weak to a strongly held object: true
+weak only: false
+soft survives while memory is plentiful: true
+phantom.get() is always null: true
+phantom enqueued: true

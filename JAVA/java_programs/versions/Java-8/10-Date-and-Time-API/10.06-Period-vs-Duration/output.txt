@@ -1,0 +1,5 @@
+P25Y9M18D -> 25 years 9 months
+PT1H45M = 105 minutes
+2d 1h 5s
+2026-03-01
+Duration cannot be added to LocalDate

@@ -1,0 +1,4 @@
+100 fits in a byte: 100
+1000 does not fit; a cast would give -24
+whole number 19
+float would lose precision

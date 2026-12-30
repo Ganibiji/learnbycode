@@ -1,0 +1,2 @@
+SMTP -> asha@acme.com: order placed
+[test|order placed]

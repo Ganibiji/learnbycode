@@ -1,0 +1,5 @@
+Hello, modules
+app module:     com.demo.app
+library module: com.demo.greeting
+api exported:      true
+internal exported: false

@@ -1,0 +1,4 @@
+live data
+CompletionException / service unavailable
+cached data
+join threw, cause: IllegalStateException

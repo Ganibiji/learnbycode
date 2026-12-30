@@ -1,0 +1,9 @@
+method reference:
+  Greeter created
+lambda:
+calling
+  Greeter created
+  Greeter created
+NPE when the reference is created
+lambda created without error
+42

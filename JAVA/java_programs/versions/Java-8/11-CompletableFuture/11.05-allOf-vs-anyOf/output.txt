@@ -1,0 +1,2 @@
+allOf -> [A, B, C]
+anyOf -> fast mirror

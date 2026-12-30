@@ -1,0 +1,6 @@
+[delta, alpha, charlie, alpha, echo]
+[alpha, charlie, delta]
+[delta, alpha, charlie, alpha]
+min=5 max=7 avg=5.5
+1..9
+Stream.toList() is unmodifiable

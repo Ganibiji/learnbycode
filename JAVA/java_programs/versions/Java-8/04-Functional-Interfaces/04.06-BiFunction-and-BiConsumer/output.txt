@@ -1,0 +1,6 @@
+198.0
+Rs 198.0
+apple: 5
+mango: 2
+{apple=4}
+8

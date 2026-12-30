@@ -1,0 +1,6 @@
+[value]
+7
+7
+9 (trim keeps the em spaces)
+[x  ]
+[  x]

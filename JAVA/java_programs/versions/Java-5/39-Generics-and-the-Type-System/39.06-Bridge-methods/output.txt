@@ -1,0 +1,2 @@
+compare(String,..) bridge=false
+compare(Object,..) bridge=true

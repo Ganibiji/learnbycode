@@ -1,0 +1,5 @@
+/ok 200 success
+/missing 404 client error
+/boom 500 server error, may retry
+saved: /ok
+request timed out

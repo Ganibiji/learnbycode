@@ -1,0 +1,3 @@
+Stack full after many calls: true
+Processors: true
+Heap available: true

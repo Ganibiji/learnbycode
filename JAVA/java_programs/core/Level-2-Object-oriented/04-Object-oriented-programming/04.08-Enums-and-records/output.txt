@@ -1,0 +1,4 @@
+Order[item=Coffee, size=LARGE]
+Coffee costs 180
+0 SMALL
+1 LARGE

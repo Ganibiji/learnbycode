@@ -1,0 +1,4 @@
+map     [[pen, ink], [], [paper, pen]]
+flatMap [pen, ink, paper, pen]
+[O1:pen, O1:ink, O3:paper, O3:pen]
+mapMulti [pen, ink, paper]

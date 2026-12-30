@@ -1,0 +1,2 @@
+ArrayList get(i)=2ms iterate=12ms addFirst=282ms
+LinkedList get(i)=841ms iterate=6ms addFirst=2ms

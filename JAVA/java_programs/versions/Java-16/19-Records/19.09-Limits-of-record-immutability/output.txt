@@ -1,0 +1,4 @@
+shallow: 99
+equals by reference: false
+safe: [99, 2]
+equals by content: true

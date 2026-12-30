@@ -1,0 +1,5 @@
+retrying, attempts left: 2
+retrying, attempts left: 1
+payment accepted
+timed out: true
+default quote

@@ -1,0 +1,4 @@
+Anonymous -> this.owner = anonymous object
+Lambda    -> this.owner = Main instance
+Anonymous is anonymous class: true
+Lambda is anonymous class:    false

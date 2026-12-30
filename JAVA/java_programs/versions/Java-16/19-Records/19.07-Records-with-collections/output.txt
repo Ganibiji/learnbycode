@@ -1,0 +1,3 @@
+leaky [a, b, c]
+safe  [a]
+safe record cannot be modified

@@ -1,0 +1,2 @@
+stock check [req-42]
+price check [req-42]

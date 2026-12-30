@@ -1,0 +1,5 @@
+Duplicate key without merge function
+{A=125, B=50}
+{A=25, B=50}
+{aa=2, b=1}
+toMap does not accept null values

@@ -1,0 +1,8 @@
+open connection
+open statement
+working
+close statement
+close connection
+open faulty
+close faulty
+body failed, suppressed: close failed

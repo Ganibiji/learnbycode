@@ -1,0 +1,8 @@
+CodeHeap 'non-nmethods'             Non-heap memory   1793 KB
+Metaspace                           Non-heap memory    789 KB
+CodeHeap 'profiled nmethods'        Non-heap memory    425 KB
+Compressed Class Space              Non-heap memory     70 KB
+G1 Eden Space                       Heap memory          0 KB
+G1 Old Gen                          Heap memory          0 KB
+G1 Survivor Space                   Heap memory          0 KB
+CodeHeap 'non-profiled nmethods'    Non-heap memory    109 KB

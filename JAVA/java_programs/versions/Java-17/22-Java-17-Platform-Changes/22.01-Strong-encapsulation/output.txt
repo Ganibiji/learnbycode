@@ -1,0 +1,4 @@
+found private field of type byte[]
+InaccessibleObjectException: java.lang is not opened to us
+java.base exports java.lang: true
+opens java.lang to us: false

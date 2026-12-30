@@ -1,0 +1,3 @@
+[APPLE, BANANA, KIWI]
+18
+{3=[fig], 4=[kiwi], 5=[apple], 6=[banana]}

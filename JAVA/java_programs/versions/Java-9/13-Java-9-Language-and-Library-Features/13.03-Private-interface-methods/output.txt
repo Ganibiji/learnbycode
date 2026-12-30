@@ -1,0 +1,2 @@
+2026-01-01 INFO [billing] invoice created
+2026-01-01 ERROR [billing] payment declined

@@ -1,0 +1,7 @@
+Pipeline built, nothing has run.
+filter aa
+  map  aa
+filter b
+filter ccc
+  map  ccc
+Result: CCC

@@ -1,0 +1,3 @@
+second reader got v1
+writer may enter now: false
+v2

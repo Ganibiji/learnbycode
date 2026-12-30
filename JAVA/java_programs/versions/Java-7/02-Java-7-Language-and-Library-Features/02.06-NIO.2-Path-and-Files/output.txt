@@ -1,0 +1,3 @@
+[one, two]
+notes.txt size>0: true
+no such file

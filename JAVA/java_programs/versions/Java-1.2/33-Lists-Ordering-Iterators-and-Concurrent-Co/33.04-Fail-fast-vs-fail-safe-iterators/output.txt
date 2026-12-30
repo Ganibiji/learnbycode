@@ -1,0 +1,4 @@
+ArrayList: ConcurrentModificationException
+CopyOnWriteArrayList: ok, now [1, 2, 100]
+ConcurrentSkipListSet: ok, now [1, 2, 100]
+[1, 3]

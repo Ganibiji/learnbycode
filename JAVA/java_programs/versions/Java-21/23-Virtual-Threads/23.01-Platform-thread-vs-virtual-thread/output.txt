@@ -1,0 +1,4 @@
+virtual=false daemon=false
+virtual=true daemon=true
+state=NEW priority=5
+a virtual thread cannot be non-daemon

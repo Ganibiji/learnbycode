@@ -1,0 +1,4 @@
+[pay, home, cart]
+[home, cart, pay]
+[pay, cart, home]
+sorted sets do not support addFirst

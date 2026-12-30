@@ -1,0 +1,4 @@
+open type accepted 100%
+900
+950
+2

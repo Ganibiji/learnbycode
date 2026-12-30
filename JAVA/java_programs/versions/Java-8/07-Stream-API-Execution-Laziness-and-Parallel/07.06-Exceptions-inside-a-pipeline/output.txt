@@ -1,0 +1,6 @@
+parsed 10
+pipeline aborted: For input string: "x"
+[10, 30]
+[ok:10, bad:x, ok:30]
+closed
+failed after close

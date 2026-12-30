@@ -1,0 +1,5 @@
+a
+b
+stream has already been operated upon or closed
+cannot branch a stream
+3 p

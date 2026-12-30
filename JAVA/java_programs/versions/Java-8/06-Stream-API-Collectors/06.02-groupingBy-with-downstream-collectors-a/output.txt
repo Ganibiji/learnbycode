@@ -1,0 +1,7 @@
+{HR=[Chen], IT=[Asha, Ben, Dia]}
+{HR=1, IT=3}
+{HR=60, IT=240}
+{HR={Pune=[Chen]}, IT={Delhi=[Ben], Pune=[Asha, Dia]}}
+HR/Pune 60.0
+IT/Delhi 70.0
+IT/Pune 85.0

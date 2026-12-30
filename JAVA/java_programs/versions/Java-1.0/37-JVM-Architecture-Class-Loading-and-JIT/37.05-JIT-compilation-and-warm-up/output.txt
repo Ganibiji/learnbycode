@@ -1,0 +1,9 @@
+round 1: 15693 us
+round 2: 3080 us
+round 3: 2941 us
+round 4: 3037 us
+round 5: 3004 us
+round 6: 2908 us
+round 7: 2888 us
+round 8: 2939 us
+true

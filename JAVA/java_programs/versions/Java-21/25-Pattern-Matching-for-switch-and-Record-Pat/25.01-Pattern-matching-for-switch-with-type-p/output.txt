@@ -1,0 +1,5 @@
+int 1
+long 2
+string of length 6
+int array of 5
+other: Double

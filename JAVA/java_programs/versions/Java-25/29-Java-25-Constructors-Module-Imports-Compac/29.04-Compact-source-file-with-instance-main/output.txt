@@ -1,0 +1,3 @@
+sorted: [70, 80, 95]
+best: 95
+hello, compact source

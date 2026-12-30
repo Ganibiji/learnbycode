@@ -1,0 +1,2 @@
+broken lookup finds it: false
+proper lookup finds it: true

@@ -1,0 +1,3 @@
+Cannot invoke "Main$City.name()" because the return value of "Main$Address.city()" is null
+Cannot store to object array because "grid[0]" is null
+Cannot invoke "java.lang.Integer.intValue()" because "boxed" is null
