@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Patterns Cheat Sheet</title>
+<style>
+:root{--navy:#173b62;--blue:#28699e;--ink:#202d3c;--muted:#66778a;--line:#d6e0e9;--head:#eaf2f9;--bg:#f3f6f9;--green:#eaf5ed;--amber:#fff3d4}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 "Segoe UI",Arial,sans-serif;display:flex;overflow:hidden}
+input,select,button{font:inherit;border:1px solid var(--line);border-radius:6px;background:#fff;padding:7px 10px;color:var(--ink)}
+button{cursor:pointer;font-weight:650}button:hover{background:var(--head)}
+aside{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+aside h2{margin:0;padding:12px 14px;font-size:14px;color:var(--navy);border-bottom:1px solid var(--line)}
+#side{overflow:auto;flex:1;padding:6px}
+#side button{display:flex;gap:6px;width:100%;text-align:left;border:0;padding:5px 8px;font-weight:500;font-size:12px}
+#side button span{margin-left:auto;color:var(--muted);font-size:11px}
+#side button.active{background:var(--navy);color:#fff}#side button.active span{color:#fff}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 14px}
+h1{font-size:19px;color:var(--navy);margin:0 0 2px}header p{margin:0;color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#search{min-width:180px;flex:1}#topicFilter{display:none;max-width:260px}
+#full{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stats{color:var(--muted);font-size:12px}
+.view-tabs{display:flex;gap:6px;margin-top:8px;margin-bottom:-10px}
+.view-tab{border-radius:7px 7px 0 0;background:#f5f8fb;color:#50657a;border-bottom:2px solid transparent;padding:5px 14px}
+.view-tab.active{background:var(--head);color:var(--navy);border-bottom-color:var(--blue)}
+.panel{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:8px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+#dataTable{table-layout:fixed;min-width:1000px}
+th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;text-align:left;padding:8px;border-right:1px solid #ffffff24}
+td{padding:7px 8px;border-right:1px solid #e3e9ef;border-bottom:1px solid #e3e9ef;vertical-align:top;background:#fff;overflow-wrap:anywhere}
+tbody tr:nth-child(even) td{background:#fbfcfe}tbody tr:hover td{background:#f0f6fc}
+col.c1{width:9%}col.c2{width:12%}col.c3{width:13%}col.c4{width:20%}col.c5{width:28%}col.c6{width:12%}col.c7{width:6%}
+.id{font-weight:800;color:var(--blue)}.subtopic{font-weight:650}
+td.topic{font-weight:700;color:#254f76;background:var(--head)!important;border-bottom:2px solid #cbd9e6}
+td.topic span{position:sticky;top:40px;display:block}
+tr.group td{background:var(--head)!important;color:var(--navy);font-weight:800;padding:5px 8px}
+.syntax,pre,.output{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:11.5px/1.45 Consolas,monospace;padding:5px 6px;border-radius:5px;tab-size:4}
+.syntax{background:#f3f7fb;color:#245b88}pre{background:#f7f9fc;border:1px solid #e3eaf1;color:#26384b}.output{background:var(--green);color:#315d3c}
+.clip{max-height:118px;overflow:hidden}
+.clip.cut{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.clip.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+.bar{display:flex;justify-content:space-between;gap:4px;margin-top:4px}
+.bar button{font-size:11px;padding:2px 8px}.more{visibility:hidden}.copy{margin-left:auto}
+.diff{display:inline-block;font-size:11px;font-weight:700;border-radius:12px;padding:2px 8px}.Easy{background:#e4f3e8;color:#28633b}.Medium{background:var(--amber);color:#795700}.Hard{background:#fbe6e3;color:#963d34}
+.tag{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;background:var(--amber);color:#795700;border-radius:10px;padding:1px 7px}
+.empty{text-align:center;padding:30px;color:var(--muted);display:none}
+.topic-table th,.topic-table td{padding:9px 11px}
+.topic-link{border:0;background:transparent;color:#245b88;font-weight:750;padding:0;text-align:left}
+.topic-summary{color:var(--muted);columns:3 220px;font-size:12px}
+/* Full view: only the toolbar and the table, edge to edge */
+body.full aside,body.full h1,body.full header p,body.full .view-tabs{display:none}
+body.full #topicFilter{display:block}
+body.full header{padding:4px 6px}body.full .toolbar{margin:0}
+body.full input,body.full select,body.full .toolbar button{padding:3px 8px;font-size:12px}
+body.full .panel{margin:0;border-radius:0;border:0}
+body.full th{padding:4px 6px}body.full td{padding:3px 5px;font-size:12px}
+body.full .syntax,body.full pre,body.full .output{font-size:11px;line-height:1.35;padding:3px 4px}
+body.full col.c1,body.full col.c7{width:0}
+body.full col.c2{width:11%}body.full col.c3{width:12%}body.full col.c4{width:22%}body.full col.c5{width:39%}body.full col.c6{width:16%}
+@media(max-width:800px){aside{display:none}#topicFilter{display:block}}
+/* Admin template shell */
+:root{--side:#111c2d;--side2:#1b2940;--sidetext:#a9b8ce;--accent:#4f8cff}
+aside{width:270px;background:var(--side);color:var(--sidetext);border:0;transition:width .2s}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff14;color:#fff}
+.logo{flex:none;width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#4f8cff,#7b5cff);display:grid;place-items:center;font-weight:800}
+.brand b{display:block;font-size:15px}.brand small{color:var(--sidetext);font-size:11px}
+#menuSearch{margin:10px 12px 4px;background:var(--side2);border-color:#ffffff14;color:#fff;font-size:12px}
+#side{padding:4px 8px 12px;scrollbar-width:thin;scrollbar-color:#31425f transparent}
+#side button{color:var(--sidetext);background:transparent;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;margin:1px 0}
+#side button:hover{background:var(--side2);color:#fff}
+#side button i{flex:none;font-style:normal;width:24px;height:22px;border-radius:5px;background:#ffffff12;display:grid;place-items:center;font-size:10px;font-weight:700}
+#side button span{background:#ffffff12;color:var(--sidetext);border-radius:10px;padding:0 7px;font-size:10px}
+#side button.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px #4f8cff55}#side button.active i,#side button.active span{background:#ffffff33;color:#fff}
+.section{padding:12px 8px 3px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6c7f9c}
+#side details summary{display:flex;cursor:pointer;list-style:none;padding:7px 8px;font-size:12px;font-weight:700;color:#d5deec;border-radius:7px}
+#side details summary:hover{background:var(--side2)}#side details summary::after{content:'▸';margin-left:auto}#side details[open] summary::after{content:'▾'}
+#side details div{margin-left:8px;border-left:1px solid #ffffff14;padding-left:4px}
+.foot{padding:9px 14px;border-top:1px solid #ffffff14;font-size:11px}
+#menu{padding:5px 11px;font-size:15px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--navy)}
+.titlebar{display:flex;gap:10px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:4px solid var(--accent)}
+.card b{display:block;font-size:22px;color:var(--navy)}.card span{color:var(--muted);font-size:12px}
+/* Collapsed sidebar: icon rail */
+body.mini aside{width:58px}
+body.mini .brand div:last-child,body.mini #menuSearch,body.mini .section,body.mini .foot,body.mini summary,body.mini #side button span,body.mini #side button em{display:none}
+body.mini #side details div{margin:0;border:0;padding:0}body.mini #side button{justify-content:center}
+#side button em{font-style:normal}
+@media(max-width:800px){aside{display:none}}
+.topic-table td.ver{width:110px;white-space:nowrap;font-weight:800;color:var(--navy);background:var(--head)!important;border-bottom:2px solid #cbd9e6}
+.ver small{display:block;font-weight:500;color:var(--muted)}
+.lts{display:inline-block;margin-top:3px;font-size:10px;background:var(--green);color:#28633b;border-radius:10px;padding:1px 7px}
+#dataTable col.c0{width:6%}#dataTable col.c1{width:9.5%}#dataTable col.c3{width:11%}#dataTable col.c4{width:19%}#dataTable col.c5{width:24.5%}
+body.full #dataTable col.c0,body.full #dataTable col.c1{width:0}body.full #dataTable col.c3{width:12%}body.full #dataTable col.c4{width:22%}body.full #dataTable col.c5{width:39%}
+#dataTable td.ver{font-weight:800;color:var(--navy);background:var(--head)!important;border-bottom:2px solid #cbd9e6}
+#dataTable td.ver>div{position:sticky;top:40px}.ver small{display:block;font-weight:500;color:var(--muted)}
+#side details button[data-version] em{font-weight:700}
+.sidetools{display:flex;gap:6px;padding:6px 12px 0}.sidetools button{flex:1;background:var(--side2);border-color:#ffffff14;color:#d5deec;font-size:11px;padding:4px}
+.sidetools button:hover{background:#2a3b5c}body.mini .sidetools{display:none}
+.fold{border:0;background:transparent;color:var(--navy);font-weight:800;padding:0;text-align:left}.fold:hover{background:transparent;text-decoration:underline}
+tr.vbar td{background:#dbe8f5!important;border-bottom:1px solid #bfd1e4;padding:5px 8px}
+#headToggle{margin-left:auto;padding:3px 10px;font-size:12px}
+body.slim header p,body.slim .crumb,body.slim header .toolbar,body.slim .view-tabs{display:none}body.slim header{padding:4px 14px}body.slim h1{font-size:15px}
+.cardbar{padding:8px 12px 0}body.nocards #cards{display:none}
+.foldbar{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted);align-items:center}
+.foldbar span{display:flex;gap:4px;align-items:center}.foldbar button{padding:2px 9px;font-size:12px}
+body.slim header .foldbar{display:none}
+.tw{border:0;background:transparent;padding:0 4px 0 0;color:var(--blue);font-weight:800}.tw:hover{background:transparent}
+td.stub{color:var(--muted);font-style:italic}
+/* Columns: narrow Version/Topic, wide Syntax; difficulty sits with the output */
+#dataTable col.c0{width:5%}#dataTable col.c1{width:8%}#dataTable col.c2{width:10%}#dataTable col.c3{width:12%}#dataTable col.c4{width:28%}#dataTable col.c5{width:25%}#dataTable col.c6{width:12%}
+body.full #dataTable col.c2{width:11%}body.full #dataTable col.c3{width:12%}body.full #dataTable col.c4{width:30%}body.full #dataTable col.c5{width:32%}body.full #dataTable col.c6{width:15%}
+#dataTable td.ver,#dataTable td.topic{font-size:11.5px;padding-left:6px;padding-right:4px;overflow-wrap:break-word;hyphens:auto}
+/* Prettier table */
+body{background:#eef2f8}.panel{border-radius:12px;box-shadow:0 4px 18px #1f36521a}
+th{background:linear-gradient(180deg,#1f4673,#173b62);letter-spacing:.02em}
+#dataTable td{padding:9px 8px}tbody tr:hover td{background:#f5f9ff}
+.syntax,pre,.output{font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace;border-radius:8px;line-height:1.6;font-variant-ligatures:none}
+.syntax{background:#fbfcff;border:1px solid #d9e3f5;border-left:3px solid #4f8cff;color:#24324a;padding:8px 10px}
+pre{background:#f8fafc;border:1px solid #e2e8f2;padding:8px 10px}
+.output{background:#f0faf3;border:1px solid #d3ecd9;padding:8px 10px}
+.diff{margin-bottom:6px}
+.k{color:#8b2fc9;font-weight:600}.t{color:#0b6b8a}.s{color:#1a7f37}.n{color:#b35900}.c{color:#7a8699;font-style:italic}.a{color:#a0620a}
+.about{white-space:pre-line}
+#dataTable col.c3{width:17%}#dataTable col.c4{width:23%}#dataTable col.c5{width:25%}
+body.full #dataTable col.c3{width:20%}body.full #dataTable col.c4{width:26%}body.full #dataTable col.c5{width:28%}
+#dataTable col.c0{width:7%}#dataTable col.c1{width:11%}#dataTable col.c2{width:14%}#dataTable col.c3{width:36%}#dataTable col.c4{width:32%}
+body.full #dataTable col.c2{width:18%}body.full #dataTable col.c3{width:45%}body.full #dataTable col.c4{width:37%}
+#dataTable td:nth-last-child(2) .about,.about{white-space:pre-wrap}
+.anno-card{display:flex;align-items:center;gap:10px;margin:8px 8px 0;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#4f8cff,#7b5cff);color:#fff;text-decoration:none}
+.anno-card b{font-size:15px}.anno-card span{opacity:.9;font-size:12px}.anno-card i{margin-left:auto;font-style:normal;font-size:20px}
+body.full .anno-card{display:none}
+#dataTable col.c0{width:6%}#dataTable col.c1{width:10%}#dataTable col.c2{width:15%}#dataTable col.c3{width:15%}#dataTable col.c4{width:35%}#dataTable col.c5{width:19%}#dataTable col.c6{width:0}
+body.full #dataTable col.c2{width:18%}body.full #dataTable col.c3{width:18%}body.full #dataTable col.c4{width:40%}body.full #dataTable col.c5{width:24%}
+.back{display:block;margin:8px 12px 0;color:#d5deec;text-decoration:none;font-size:12px}.back:hover{color:#fff}body.mini .back{display:none}
+.embedded .back,.embedded .anno-card{display:none}
+.pagenav{display:flex;gap:6px;margin-bottom:8px}.pagenav>*{padding:5px 14px;border-radius:7px;font-weight:700;text-decoration:none}
+.pagenav span{background:var(--navy);color:#fff}.pagenav a{background:var(--head);color:var(--navy)}.pagenav a:hover{background:#4f8cff;color:#fff}
+.embedded .pagenav,body.full .pagenav,body.slim .pagenav{display:none}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<aside>
+ <div class="brand"><div class="logo">DP</div><div><b>Design Patterns</b><small>Cheat sheet</small></div></div>
+ <a class="back" href="../../index.html">⌂ Home</a>
+ <a class="back" href="design.html">← Design Patterns notes</a>
+ <input id="menuSearch" type="search" placeholder="Find a topic…" aria-label="Find a topic">
+ <div class="sidetools"><button id="sideOpen">⊞ Expand all</button><button id="sideClose">⊟ Collapse all</button></div>
+ <nav id="side"></nav>
+ <div class="foot" id="foot"></div>
+</aside>
+<main>
+<header>
+ <div class="titlebar"><button id="menu" title="Collapse menu" aria-label="Collapse menu">☰</button><div><h1>Design Patterns Cheat Sheet</h1><div class="crumb" id="crumb"></div></div><button id="headToggle">▲ Hide toolbar</button></div>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="Search command, code or explanation…">
+  <select id="topicFilter"><option value="">All topics</option></select>
+  <select id="versionFilter" aria-label="Level"><option value="">All levels</option></select>
+  <select id="difficulty" hidden><option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+  <button id="full">⛶ Show full</button>
+  <button id="copyVisible">Copy visible rows</button>
+  <button id="reset">Reset</button>
+  <span class="stats" id="stats"></span>
+ </div>
+ <div class="foldbar">
+  <span>Everything: <button data-all="all" data-shut="">⊞ Expand</button><button data-all="all" data-shut="1">⊟ Collapse</button></span>
+  <span>Levels: <button data-all="v" data-shut="">⊞ Expand</button><button data-all="v" data-shut="1">⊟ Collapse</button></span>
+  <span>Topics: <button data-all="t" data-shut="">⊞ Expand</button><button data-all="t" data-shut="1">⊟ Collapse</button></span>
+  <span>Rows: <button data-all="r" data-shut="">⊞ Expand</button><button data-all="r" data-shut="1">⊟ Collapse</button></span>
+  <span>Code: <button data-all="code" data-shut="">⊞ Expand</button><button data-all="code" data-shut="1">⊟ Collapse</button></span>
+  <span>Left panel: <button data-all="side" data-shut="">⊞ Expand</button><button data-all="side" data-shut="1">⊟ Collapse</button></span>
+  <span>Summary: <button data-all="cards" data-shut="">⊞ Expand</button><button data-all="cards" data-shut="1">⊟ Collapse</button></span>
+ </div>
+ <nav class="view-tabs" aria-label="Table views">
+  <button class="view-tab" data-view="topics">Dashboard</button>
+  <button class="view-tab" data-view="programs">Commands</button>
+ </nav>
+</header>
+<section class="panel" id="topicPanel">
+ <div class="cardbar"><button class="fold" id="cardToggle">▾ Summary</button></div>
+ <div class="cards" id="cards"></div>
+ <table class="topic-table">
+  <thead><tr><th style="width:110px">Level</th><th style="width:240px">Topic</th><th>Commands</th><th style="width:110px">Commands</th></tr></thead>
+  <tbody id="topicBody"></tbody>
+ </table>
+</section>
+<div class="panel" id="programPanel">
+ <table id="dataTable">
+  <colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+  <thead><tr id="headRow"></tr></thead>
+  <tbody id="tbody"></tbody>
+ </table>
+ <div class="empty" id="empty">No matching rows. Try another search or reset the filters.</div>
+</div>
+</main>
+<script>
+const DATA = [{"version":"1","topic":"01. Creational","subtopic":"Singleton","concept":"One instance","syntax":"enum Config { INSTANCE; }","example":"enum Config { INSTANCE; }","why":"An enum is thread safe.","difficulty":"","tag":"","id":"01)"},{"version":"1","topic":"01. Creational","subtopic":"Factory Method","concept":"Subclass or method picks the type","syntax":"static Shape of(String t) { return t.equals(\"c\") ? new Circle() : new Square(); }","example":"static Shape of(String t) { return t.equals(\"c\") ? new Circle() : new Square(); }","why":"Callers do not use new.","difficulty":"","tag":"","id":"02)"},{"version":"1","topic":"01. Creational","subtopic":"Abstract Factory","concept":"Families of objects","syntax":"interface UiFactory { Button button(); Menu menu(); }","example":"interface UiFactory { Button button(); Menu menu(); }","why":"One factory per theme.","difficulty":"","tag":"","id":"03)"},{"version":"1","topic":"01. Creational","subtopic":"Builder","concept":"Step by step creation","syntax":"var p = new Pizza.Builder().size(10).cheese(true).build();","example":"var p = new Pizza.Builder().size(10).cheese(true).build();","why":"Readable with many options.","difficulty":"","tag":"","id":"04)"},{"version":"1","topic":"01. Creational","subtopic":"Prototype","concept":"Copy an object","syntax":"record Doc(String title) { Doc copy() { return new Doc(title); } }","example":"record Doc(String title) { Doc copy() { return new Doc(title); } }","why":"Cheaper than building again.","difficulty":"","tag":"","id":"05)"},{"version":"2","topic":"02. Structural","subtopic":"Adapter","concept":"Makes interfaces fit","syntax":"class Adapter implements Printer { LegacyPrinter old; public void print(String s) { old.write(s); } }","example":"class Adapter implements Printer { LegacyPrinter old; public void print(String s) { old.write(s); } }","why":"Wraps the old class.","difficulty":"","tag":"","id":"06)"},{"version":"2","topic":"02. Structural","subtopic":"Decorator","concept":"Adds behaviour","syntax":"class Logged implements Service { Service next; public void run() { log(); next.run(); } }","example":"class Logged implements Service { Service next; public void run() { log(); next.run(); } }","why":"Same interface, extra work.","difficulty":"","tag":"","id":"07)"},{"version":"2","topic":"02. Structural","subtopic":"Facade","concept":"Simple front","syntax":"class OrderFacade { void place() { stock.check(); pay.charge(); ship.send(); } }","example":"class OrderFacade { void place() { stock.check(); pay.charge(); ship.send(); } }","why":"Hides the steps.","difficulty":"","tag":"","id":"08)"},{"version":"2","topic":"02. Structural","subtopic":"Proxy","concept":"Stands in for an object","syntax":"class CachedRepo implements Repo { Repo real; Map\u003cInteger, Item> cache; }","example":"class CachedRepo implements Repo { Repo real; Map\u003cInteger, Item> cache; }","why":"Spring AOP uses proxies.","difficulty":"","tag":"","id":"09)"},{"version":"2","topic":"02. Structural","subtopic":"Composite","concept":"Tree treated as one","syntax":"record Folder(List\u003cNode> children) implements Node { public long size() { return children.stream().mapToLong(Node::size).sum(); } }","example":"record Folder(List\u003cNode> children) implements Node { public long size() { return children.stream().mapToLong(Node::size).sum(); } }","why":"Leaves and groups share an interface.","difficulty":"","tag":"","id":"10)"},{"version":"2","topic":"02. Structural","subtopic":"Bridge","concept":"Separates two dimensions","syntax":"abstract class Remote { Device device; }","example":"abstract class Remote { Device device; }","why":"Remotes and devices vary independently.","difficulty":"","tag":"","id":"11)"},{"version":"2","topic":"02. Structural","subtopic":"Flyweight","concept":"Shares common data","syntax":"Integer a = Integer.valueOf(100);","example":"Integer a = Integer.valueOf(100);","why":"Small values are cached.","difficulty":"","tag":"","id":"12)"},{"version":"3","topic":"03. Behavioral","subtopic":"Strategy","concept":"Swappable algorithm","syntax":"interface Discount { int apply(int price); }\ncart.total(p -> p * 90 / 100);","example":"interface Discount { int apply(int price); }\ncart.total(p -> p * 90 / 100);","why":"Lambdas work well.","difficulty":"","tag":"","id":"13)"},{"version":"3","topic":"03. Behavioral","subtopic":"Observer","concept":"Notify subscribers","syntax":"listeners.forEach(l -> l.onChange(event));","example":"listeners.forEach(l -> l.onChange(event));","why":"Publisher does not know them.","difficulty":"","tag":"","id":"14)"},{"version":"3","topic":"03. Behavioral","subtopic":"Command","concept":"Request as an object","syntax":"interface Command { void execute(); void undo(); }","example":"interface Command { void execute(); void undo(); }","why":"Supports queues and undo.","difficulty":"","tag":"","id":"15)"},{"version":"3","topic":"03. Behavioral","subtopic":"Template Method","concept":"Fixed steps, variable parts","syntax":"abstract class Report { final void run() { load(); format(); } abstract void load(); abstract void format(); }","example":"abstract class Report { final void run() { load(); format(); } abstract void load(); abstract void format(); }","why":"Subclasses fill the steps.","difficulty":"","tag":"","id":"16)"},{"version":"3","topic":"03. Behavioral","subtopic":"State","concept":"Behaviour follows state","syntax":"interface State { State next(); }","example":"interface State { State next(); }","why":"Replaces long if chains.","difficulty":"","tag":"","id":"17)"},{"version":"3","topic":"03. Behavioral","subtopic":"Chain of Responsibility","concept":"Pass along handlers","syntax":"chain.doFilter(request, response);","example":"chain.doFilter(request, response);","why":"Servlet filters do this.","difficulty":"","tag":"","id":"18)"},{"version":"3","topic":"03. Behavioral","subtopic":"Iterator","concept":"Walk a collection","syntax":"for (var x : collection) { }","example":"for (var x : collection) { }","why":"Hides the structure.","difficulty":"","tag":"","id":"19)"},{"version":"3","topic":"03. Behavioral","subtopic":"Mediator","concept":"Central coordinator","syntax":"room.send(message, from);","example":"room.send(message, from);","why":"Objects do not call each other.","difficulty":"","tag":"","id":"20)"},{"version":"3","topic":"03. Behavioral","subtopic":"Memento","concept":"Save and restore","syntax":"record Snapshot(String text) {}","example":"record Snapshot(String text) {}","why":"Used for undo.","difficulty":"","tag":"","id":"21)"},{"version":"3","topic":"03. Behavioral","subtopic":"Visitor","concept":"New operation over a structure","syntax":"switch (shape) { case Circle c -> area(c); case Square s -> area(s); }","example":"switch (shape) { case Circle c -> area(c); case Square s -> area(s); }","why":"Sealed types often replace it.","difficulty":"","tag":"","id":"22)"},{"version":"3","topic":"03. Behavioral","subtopic":"Interpreter","concept":"Evaluate a small language","syntax":"interface Expr { int eval(); }","example":"interface Expr { int eval(); }","why":"For simple grammars.","difficulty":"","tag":"","id":"23)"}];
+const $=id=>document.getElementById(id);
+const tbody=$('tbody'),topicFilter=$('topicFilter');
+DATA.sort((a,b)=>a.version-b.version);
+const topics=[...new Set(DATA.map(r=>r.topic))];
+const versions=[...new Set(DATA.map(r=>r.version))];
+const LEVELS={"1":"Creational","2":"Structural","3":"Behavioral"};
+const badge=()=>'';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let allOpen=false,view='programs';
+const collapsed=new Set(),shutTopics=new Set(),shutRows=new Set();
+const tw=(kind,key,shut)=>`<button class="fold tw" data-${kind}="${esc(key)}" title="${shut?'Expand':'Collapse'}">${shut?'▸':'▾'}</button>`;
+const foldButton=(v,n)=>`<button class="fold" data-fold="${v}">${collapsed.has(v)?'▸':'▾'} ${LEVELS[v]} · ${n} commands</button>`;
+const isFull=()=>document.body.classList.contains('full');
+topics.forEach(t=>topicFilter.add(new Option(t,t)));
+versions.forEach(v=>$('versionFilter').add(new Option(LEVELS[v],v)));
+const count=f=>DATA.filter(f).length;
+const item=(topic,icon,label,n)=>`<button data-topic="${esc(topic)}" title="${esc(label)}"><i>${icon}</i><em>${esc(label)}</em><span>${n}</span></button>`;
+$('side').innerHTML='<div class="section">Main</div><button id="dash" title="Dashboard"><i>▦</i><em>Dashboard</em></button>'+item('','≡','All commands',DATA.length)+'<div class="section">Levels</div>'+
+ versions.map(v=>`<details open><summary>${LEVELS[v]}</summary><div><button data-version="${v}" title="All ${LEVELS[v]} commands"><i>${v}</i><em>All ${LEVELS[v]}</em><span>${count(r=>r.version===v)}</span></button>${topics.filter(t=>DATA.find(r=>r.topic===t).version===v).map(t=>item(t,t.slice(0,2),t.slice(4),count(r=>r.topic===t))).join('')}</div></details>`).join('');
+$('foot').textContent=`${versions.length} levels · ${topics.length} topics · ${DATA.length} commands`;
+$('cards').innerHTML=[['Topics',topics.length],['Commands',DATA.length]].map(([l,n])=>`<div class="card"><b>${n}</b><span>${l}</span></div>`).join('');
+// Dashboard table: one row per topic, ordered and grouped by the Java version that introduced it.
+const versionOf=t=>DATA.find(r=>r.topic===t).version;
+const ordered=[...topics].sort((a,b)=>versionOf(a)-versionOf(b));
+function renderDash(){
+ $('topicBody').innerHTML=versions.map(v=>{
+  const list=ordered.filter(t=>versionOf(t)===v),shut=collapsed.has(v);
+  const bar=`<tr class="vbar"><td colspan="4">${foldButton(v,DATA.filter(r=>r.version===v).length)}</td></tr>`;
+  if(shut)return bar;
+  return bar+list.map((t,i)=>{
+   const g=DATA.filter(r=>r.topic===t);
+   const cell=i?'':`<td class="ver" rowspan="${list.length}">Level ${v}<small>${LEVELS[v]}</small>${badge(v)}</td>`;
+   return `<tr>${cell}<td>${tw('foldt',t,shutTopics.has(t))}<button class="topic-link" data-topic="${esc(t)}">${esc(t)}</button></td><td>${shutTopics.has(t)?`<span class="topic-summary">subtopics hidden</span>`:`<div class="topic-summary">${g.map(r=>`<div>${esc(r.id)} ${esc(r.subtopic)}</div>`).join('')}</div>`}</td><td>${g.length} commands</td></tr>`;
+  }).join('');
+ }).join('');
+}
+function redraw(){renderDash();render()}
+const clearFolds=()=>{collapsed.clear();shutTopics.clear();shutRows.clear()};
+function setCode(open){allOpen=open;setView(view)}
+// Collapsing one level opens the levels above it, so the result is always visible.
+const ALL={
+ all:shut=>{clearFolds();if(shut)versions.forEach(v=>collapsed.add(v));sideFold(shut);setCards(shut);allOpen=!shut;redraw()},
+ v:shut=>{collapsed.clear();if(shut)versions.forEach(v=>collapsed.add(v));redraw()},
+ t:shut=>{collapsed.clear();shutTopics.clear();if(shut)topics.forEach(t=>shutTopics.add(t));redraw()},
+ r:shut=>{if(shut){collapsed.clear();shutTopics.clear();DATA.forEach(r=>shutRows.add(r.id))}else shutRows.clear();redraw()},
+ code:shut=>{setView('programs');setCode(!shut)},
+ side:shut=>{document.body.classList.remove('mini');sideFold(shut)},
+ cards:shut=>{setView('topics');setCards(shut)}
+};
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>ALL[b.dataset.all](!!b.dataset.shut)));
+const sideFold=shut=>document.querySelectorAll('#side details').forEach(d=>d.open=!shut);
+function setCards(shut){document.body.classList.toggle('nocards',shut);$('cardToggle').textContent=(shut?'▸':'▾')+' Summary'}
+$('sideOpen').addEventListener('click',()=>sideFold(false));
+$('sideClose').addEventListener('click',()=>sideFold(true));
+$('cardToggle').addEventListener('click',()=>setCards(!document.body.classList.contains('nocards')));
+$('headToggle').addEventListener('click',()=>{const slim=document.body.classList.toggle('slim');$('headToggle').textContent=slim?'▼ Show toolbar':'▲ Hide toolbar'});
+for(const id of ['tbody','topicBody'])$(id).addEventListener('click',e=>{
+ const b=e.target.closest('.fold');if(!b)return;
+ const {fold,foldt,foldr}=b.dataset,[set,key]=fold?[collapsed,fold]:foldt?[shutTopics,foldt]:[shutRows,foldr];
+ set.has(key)?set.delete(key):set.add(key);redraw();
+});
+$('dash').addEventListener('click',()=>setView('topics'));
+$('menu').addEventListener('click',()=>{document.body.classList.toggle('mini');if(view==='programs')measure()});
+$('menuSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('#side details').forEach(d=>{
+  let any=false;
+  d.querySelectorAll('button').forEach(x=>{const hit=(x.title+' '+d.firstElementChild.textContent).toLowerCase().includes(q);x.style.display=hit?'':'none';any=any||hit});
+  d.style.display=any?'':'none';if(q)d.open=true;
+ });
+});
+function crumbs(){$('crumb').innerHTML='Home / <b>'+esc(view==='topics'?'Dashboard':topicFilter.value||'All commands')+'</b>';
+ document.querySelectorAll('#side button').forEach(x=>x.classList.toggle('active',view==='topics'?x.id==='dash':x.dataset.version?x.dataset.version===$('versionFilter').value:x.dataset.topic===topicFilter.value&&!(x.dataset.topic===''&&$('versionFilter').value)));
+ if(view!=='topics'&&$('versionFilter').value&&!topicFilter.value)$('crumb').innerHTML='Home / <b>'+LEVELS[$('versionFilter').value]+'</b>';}
+
+function visibleRows(){
+ const q=$('search').value.toLowerCase(),t=topicFilter.value,d=$('difficulty').value;
+ return DATA.filter(r=>(!q||[r.id,r.topic,r.subtopic,r.concept,r.syntax,r.why].join(' ').toLowerCase().includes(q))&&(!t||r.topic===t)&&(!d||r.difficulty===d)&&(!$('versionFilter').value||r.version===$('versionFilter').value));
+}
+// Colours Java source: comments, strings, commands, keywords, type names and numbers.
+const TOKEN=/(\/\/.*|\/\*[\s\S]*?\*\/)|("{3}[\s\S]*?"{3}|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')|(@\w+)|\b(const|let|function|export|type|async|await|from|of|typeof|readonly|enum|abstract|boolean|break|byte|case|catch|char|class|continue|default|do|double|else|enum|extends|final|finally|float|for|if|implements|import|instanceof|int|interface|long|new|null|package|permits|private|protected|public|record|return|sealed|short|static|super|switch|synchronized|this|throw|throws|transient|true|false|try|var|void|volatile|when|while|yield)\b|\b([A-Z]\w*)\b|\b(\d[\w.]*)/g;
+function paint(text){
+ let out='',last=0;
+ for(const m of text.matchAll(TOKEN)){
+  const type=['c','s','a','k','t','n'][m.slice(1).findIndex(g=>g!==undefined)];
+  out+=esc(text.slice(last,m.index))+`<span class="${type}">${esc(m[0])}</span>`;last=m.index+m[0].length;
+ }
+ return out+esc(text.slice(last));
+}
+// Syntax lines lose the padding used to line up comments in the source.
+const tidy=text=>text.replace(/(\S)[ \t]{2,}/g,'$1 ');
+const box=(tag,cls,text,copy)=>`<${tag} class="${cls} clip">${cls==='syntax'?paint(tidy(text)):cls===''?paint(text):esc(text)}</${tag}><div class="bar"><button class="more">⋯ Show more</button>${copy?`<button class="copy" data-id="${copy}">Copy</button>`:''}</div>`;
+function render(){
+ const found=visibleRows(),full=isFull();
+ // Full view drops the Topic and Difficulty columns: topics become heading rows.
+ $('headRow').innerHTML=['Level','Topic','Command','What it does','Code snippet','Explanation'].filter((h,i)=>!full||i>1).map(h=>`<th>${h}</th>`).join('');
+ document.querySelectorAll('col.c0,col.c1,col.c7').forEach(c=>c.style.display=full?'none':'');
+ let previous=null,previousVersion=null;
+ tbody.innerHTML=[...new Set(found.map(r=>r.version))].map(version=>{
+  const all=found.filter(r=>r.version===version);
+  const bar=`<tr class="vbar"><td colspan="${full?4:6}">${foldButton(version,all.length)}</td></tr>`;
+  if(collapsed.has(version))return bar;
+  // A collapsed topic takes one line, so rowspans count lines rather than programs.
+  const byTopic=[...new Set(all.map(r=>r.topic))].map(t=>{const list=all.filter(r=>r.topic===t),shut=shutTopics.has(t);return {t,list,shut,lines:shut?1:list.length}});
+  const height=byTopic.reduce((n,g)=>n+g.lines,0);
+  return bar+byTopic.map((g,gi)=>{
+   const head=tw('foldt',g.t,g.shut)+esc(g.t);
+   const lines=(g.shut?[null]:g.list).map((r,i)=>{
+    let first='';
+    if(!full){
+     if(!gi&&!i)first+=`<td class="ver" rowspan="${height}"><div>Level ${version}<small>${LEVELS[version]}</small>${badge(version)}</div></td>`;
+     if(!i)first+=`<td class="topic" rowspan="${g.lines}"><span>${head}</span></td>`;
+    }
+    if(!r)return full?'':`<tr>${first}<td class="stub" colspan="4">${g.list.length} commands hidden</td></tr>`;
+    const shut=shutRows.has(r.id),diff=`<span class="diff ${r.difficulty}">${r.difficulty}</span>`;
+    const name=`<td class="subtopic">${tw('foldr',r.id,shut)}<span class="id">${r.id}</span> ${esc(r.subtopic)}${!shut&&r.tag?`<br><span class="tag">${esc(r.tag)}</span>`:''}</td>`;
+    if(shut)return `<tr>${first}${name}<td class="stub" colspan="3">${esc(r.concept)}</td></tr>`;
+    return `<tr>${first}${name}<td>${box('div','about',r.concept)}</td><td>${box('pre','',r.example,r.id)}</td><td>${box('div','about',r.why)}</td></tr>`;
+   }).join('');
+   return (full?`<tr class="group"><td colspan="4">${head} · ${g.list.length} commands</td></tr>`:'')+lines;
+  }).join('');
+ }).join('');
+ $('empty').style.display=found.length?'none':'block';
+ $('dataTable').style.display=found.length?'table':'none';
+ $('stats').textContent=`${found.length} of ${DATA.length} commands · ${topics.length} topics`;
+ crumbs();
+ measure();
+}
+function setMore(button,open){
+ const el=button.parentElement.previousElementSibling;
+ el.classList.toggle('open',open);button.textContent=open?'▲ Show less':'⋯ Show more';
+}
+// Show the "more" button only where content is really cut off.
+function measure(){
+ const all=[...tbody.querySelectorAll('.clip')];
+ all.forEach(el=>el.classList.remove('open','cut'));
+ const cut=all.map(el=>el.scrollHeight>el.clientHeight+2);
+ all.forEach((el,i)=>{
+  const b=el.nextElementSibling.firstElementChild;
+  el.classList.toggle('cut',cut[i]);b.style.visibility=cut[i]?'visible':'hidden';
+  if(cut[i])setMore(b,allOpen);
+ });
+}
+function setView(v){
+ view=v;
+ $('topicPanel').style.display=v==='topics'?'block':'none';
+ $('programPanel').style.display=v==='topics'?'none':'block';
+ document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));
+ if(v==='programs')measure();
+ crumbs();
+}
+function pick(topic,version=''){topicFilter.value=topic;$('versionFilter').value=version;clearFolds();renderDash();setView('programs');render();$('programPanel').scrollTop=0}
+function setFull(on){
+ document.body.classList.toggle('full',on);
+ $('full').textContent=on?'✕ Exit full':'⛶ Show full';
+ if(on){setView('programs');document.documentElement.requestFullscreen?.().catch(()=>{})}
+ else if(document.fullscreenElement)document.exitFullscreen();
+ render();
+}
+async function copyText(button,text){
+ const label=button.textContent;
+ try{await navigator.clipboard.writeText(text);button.textContent='Copied'}catch{button.textContent='Copy failed'}
+ setTimeout(()=>button.textContent=label,1000);
+}
+$('search').addEventListener('input',()=>{clearFolds();setView('programs');render()});
+topicFilter.addEventListener('change',()=>pick(topicFilter.value));
+$('versionFilter').addEventListener('change',()=>pick('',$('versionFilter').value));
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-version]');if(b)pick('',b.dataset.version)});
+$('difficulty').addEventListener('change',()=>{setView('programs');render()});
+$('reset').addEventListener('click',()=>{$('search').value='';$('difficulty').value='';pick('')});
+$('full').addEventListener('click',()=>setFull(!isFull()));
+for(const id of ['side','topicBody'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(b)pick(b.dataset.topic)});
+document.querySelectorAll('.view-tab').forEach(t=>t.addEventListener('click',()=>setView(t.dataset.view)));
+tbody.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.classList.contains('fold'))return;
+ if(b.classList.contains('copy'))copyText(b,DATA.find(r=>r.id===b.dataset.id).example);
+ else setMore(b,!b.parentElement.previousElementSibling.classList.contains('open'));
+});
+$('copyVisible').addEventListener('click',()=>{
+ const cell=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+ copyText($('copyVisible'),visibleRows().filter(r=>!collapsed.has(r.version)&&!shutTopics.has(r.topic)).map(r=>[LEVELS[r.version],r.id,r.topic,r.subtopic,r.concept,r.example,r.why].map(cell).join('\t')).join('\n'));
+});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&isFull())setFull(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull())setFull(false)});
+let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(view==='programs'&&!allOpen)measure()},200)});
+setView('programs');redraw();
+</script>
+</body></html>

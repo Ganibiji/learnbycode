@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongoDB — Learning and Reference</title>
+<style>
+html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:13px "Segoe UI",Arial,sans-serif;background:#111c2d}
+header{display:flex;align-items:flex-end;gap:4px;padding:6px 12px 0;background:#111c2d;border-bottom:3px solid #4f8cff}
+header b{color:#fff;font-size:15px;margin-right:18px;padding-bottom:7px}
+header button{font:inherit;font-weight:700;border:0;border-radius:8px 8px 0 0;padding:8px 18px;background:#1b2940;color:#a9b8ce;cursor:pointer}
+header button:hover{color:#fff}header button[aria-selected=true]{background:#4f8cff;color:#fff}
+main{flex:1;position:relative;min-height:0;background:#eef2f8}
+/* visibility, not display: a hidden page keeps its size, so its layout stays right */
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}iframe.active{visibility:visible}
+header a{margin-left:auto;align-self:center;color:#a9b8ce;text-decoration:none;padding-bottom:4px}header a:hover{color:#fff}
+</style>
+</head>
+<body>
+<header role="tablist"><b>MongoDB</b></header>
+<main></main>
+<script>
+const PAGES=[{id:'concepts',label:'MongoDB Concepts',src:'mongodb.html'},{id:'cheatsheet',label:'MongoDB Cheat Sheet',src:'mongodb-cheatsheet.html'}];
+const header=document.querySelector('header'),main=document.querySelector('main');
+function show(id){
+ const page=PAGES.find(p=>p.id===id)||PAGES[0];
+ let frame=document.getElementById('f-'+page.id);
+ if(!frame){
+  frame=document.createElement('iframe');frame.id='f-'+page.id;frame.title=page.label;
+  frame.allow='clipboard-write; fullscreen';frame.src=page.src;main.appendChild(frame);
+ }
+ main.querySelectorAll('iframe').forEach(f=>f.classList.toggle('active',f===frame));
+ header.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===page.id));
+ history.replaceState(null,'','#'+page.id);
+}
+PAGES.forEach(p=>{
+ const b=document.createElement('button');b.textContent=p.label;b.dataset.id=p.id;b.setAttribute('role','tab');
+ b.onclick=()=>show(p.id);header.appendChild(b);
+});
+header.insertAdjacentHTML('beforeend','<a href="../../index.html">⌂ Home</a>');
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
