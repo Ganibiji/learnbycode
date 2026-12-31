@@ -3,20 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learn by Code — Java</title>
+<title>Learn by Code — Java and Spring</title>
 <style>
 body{margin:0;font:16px/1.6 "Segoe UI",Arial,sans-serif;background:#111c2d;color:#c3cfe2;display:grid;place-items:center;min-height:100vh}
-main{width:min(560px,92vw)}h1{color:#fff;margin:0 0 4px}
-a{display:block;margin:10px 0;padding:14px 18px;border-radius:10px;background:#1b2940;color:#fff;text-decoration:none}
-a:hover{background:#4f8cff}a small{display:block;color:#a9b8ce}a:hover small{color:#fff}
+main{width:min(720px,92vw);padding:24px 0}h1{color:#fff;margin:0 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:#1b2940;border-radius:14px;border-top:4px solid #4f8cff;padding:20px;color:#a9b8ce;text-decoration:none;transition:transform .15s,background .15s}
+.card:hover{background:#24365a;transform:translateY(-3px)}
+.card i{font-style:normal;width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,#4f8cff,#7b5cff);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.card b{color:#fff;font-size:20px;margin:12px 0 2px}.card em{font-style:normal;color:#4f8cff;font-weight:700;margin-top:14px}
+.spring{border-top-color:#3fae6a}.spring i{background:linear-gradient(135deg,#3fae6a,#217346)}.spring em{color:#6fd198}
+.more{display:block;margin-top:16px;color:#a9b8ce;font-size:14px}.more:hover{color:#fff}
 </style>
 </head>
 <body>
 <main>
-<h1>Learn by Code — Java</h1>
-<p>Concept-based Java programs with explanations and expected output.</p>
-<a href="JAVA/html/java_complete.html">Java learning and reference<small>Core Java lessons and Java versions, in two tabs</small></a>
-<a href="https://github.com/Ganibiji/learnbycode/tree/main/JAVA/java_programs">Java source files<small>Core and version-wise folders</small></a>
+<h1>Learn by Code</h1>
+<p>Choose a subject.</p>
+<div class="cards">
+<a class="card" href="JAVA/html/java_complete.html"><i>J</i><b>Java</b>Core Java lessons and Java versions, in two tabs<em>Open →</em></a>
+<a class="card spring" href="SPRING/spring_complete.html"><i>S</i><b>Spring</b>Spring concepts and annotations, in two tabs<em>Open →</em></a>
+</div>
+<a class="more" href="https://github.com/Ganibiji/learnbycode/tree/main/JAVA/java_programs">Java source files on GitHub</a>
 </main>
 </body>
 </html>
