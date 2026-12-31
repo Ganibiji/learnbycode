@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Cheat Sheet</title>
+<style>
+:root{--navy:#173b62;--blue:#28699e;--ink:#202d3c;--muted:#66778a;--line:#d6e0e9;--head:#eaf2f9;--bg:#f3f6f9;--green:#eaf5ed;--amber:#fff3d4}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 "Segoe UI",Arial,sans-serif;display:flex;overflow:hidden}
+input,select,button{font:inherit;border:1px solid var(--line);border-radius:6px;background:#fff;padding:7px 10px;color:var(--ink)}
+button{cursor:pointer;font-weight:650}button:hover{background:var(--head)}
+aside{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+aside h2{margin:0;padding:12px 14px;font-size:14px;color:var(--navy);border-bottom:1px solid var(--line)}
+#side{overflow:auto;flex:1;padding:6px}
+#side button{display:flex;gap:6px;width:100%;text-align:left;border:0;padding:5px 8px;font-weight:500;font-size:12px}
+#side button span{margin-left:auto;color:var(--muted);font-size:11px}
+#side button.active{background:var(--navy);color:#fff}#side button.active span{color:#fff}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 14px}
+h1{font-size:19px;color:var(--navy);margin:0 0 2px}header p{margin:0;color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#search{min-width:180px;flex:1}#topicFilter{display:none;max-width:260px}
+#full{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stats{color:var(--muted);font-size:12px}
+.view-tabs{display:flex;gap:6px;margin-top:8px;margin-bottom:-10px}
+.view-tab{border-radius:7px 7px 0 0;background:#f5f8fb;color:#50657a;border-bottom:2px solid transparent;padding:5px 14px}
+.view-tab.active{background:var(--head);color:var(--navy);border-bottom-color:var(--blue)}
+.panel{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:8px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+#dataTable{table-layout:fixed;min-width:1000px}
+th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;text-align:left;padding:8px;border-right:1px solid #ffffff24}
+td{padding:7px 8px;border-right:1px solid #e3e9ef;border-bottom:1px solid #e3e9ef;vertical-align:top;background:#fff;overflow-wrap:anywhere}
+tbody tr:nth-child(even) td{background:#fbfcfe}tbody tr:hover td{background:#f0f6fc}
+col.c1{width:9%}col.c2{width:12%}col.c3{width:13%}col.c4{width:20%}col.c5{width:28%}col.c6{width:12%}col.c7{width:6%}
+.id{font-weight:800;color:var(--blue)}.subtopic{font-weight:650}
+td.topic{font-weight:700;color:#254f76;background:var(--head)!important;border-bottom:2px solid #cbd9e6}
+td.topic span{position:sticky;top:40px;display:block}
+tr.group td{background:var(--head)!important;color:var(--navy);font-weight:800;padding:5px 8px}
+.syntax,pre,.output{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:11.5px/1.45 Consolas,monospace;padding:5px 6px;border-radius:5px;tab-size:4}
+.syntax{background:#f3f7fb;color:#245b88}pre{background:#f7f9fc;border:1px solid #e3eaf1;color:#26384b}.output{background:var(--green);color:#315d3c}
+.clip{max-height:118px;overflow:hidden}
+.clip.cut{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.clip.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+.bar{display:flex;justify-content:space-between;gap:4px;margin-top:4px}
+.bar button{font-size:11px;padding:2px 8px}.more{visibility:hidden}.copy{margin-left:auto}
+.diff{display:inline-block;font-size:11px;font-weight:700;border-radius:12px;padding:2px 8px}.Easy{background:#e4f3e8;color:#28633b}.Medium{background:var(--amber);color:#795700}.Hard{background:#fbe6e3;color:#963d34}
+.tag{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;background:var(--amber);color:#795700;border-radius:10px;padding:1px 7px}
+.empty{text-align:center;padding:30px;color:var(--muted);display:none}
+.topic-table th,.topic-table td{padding:9px 11px}
+.topic-link{border:0;background:transparent;color:#245b88;font-weight:750;padding:0;text-align:left}
+.topic-summary{color:var(--muted);columns:3 220px;font-size:12px}
+/* Full view: only the toolbar and the table, edge to edge */
+body.full aside,body.full h1,body.full header p,body.full .view-tabs{display:none}
+body.full #topicFilter{display:block}
+body.full header{padding:4px 6px}body.full .toolbar{margin:0}
+body.full input,body.full select,body.full .toolbar button{padding:3px 8px;font-size:12px}
+body.full .panel{margin:0;border-radius:0;border:0}
+body.full th{padding:4px 6px}body.full td{padding:3px 5px;font-size:12px}
+body.full .syntax,body.full pre,body.full .output{font-size:11px;line-height:1.35;padding:3px 4px}
+body.full col.c1,body.full col.c7{width:0}
+body.full col.c2{width:11%}body.full col.c3{width:12%}body.full col.c4{width:22%}body.full col.c5{width:39%}body.full col.c6{width:16%}
+@media(max-width:800px){aside{display:none}#topicFilter{display:block}}
+/* Admin template shell */
+:root{--side:#111c2d;--side2:#1b2940;--sidetext:#a9b8ce;--accent:#4f8cff}
+aside{width:270px;background:var(--side);color:var(--sidetext);border:0;transition:width .2s}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff14;color:#fff}
+.logo{flex:none;width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#4f8cff,#7b5cff);display:grid;place-items:center;font-weight:800}
+.brand b{display:block;font-size:15px}.brand small{color:var(--sidetext);font-size:11px}
+#menuSearch{margin:10px 12px 4px;background:var(--side2);border-color:#ffffff14;color:#fff;font-size:12px}
+#side{padding:4px 8px 12px;scrollbar-width:thin;scrollbar-color:#31425f transparent}
+#side button{color:var(--sidetext);background:transparent;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;margin:1px 0}
+#side button:hover{background:var(--side2);color:#fff}
+#side button i{flex:none;font-style:normal;width:24px;height:22px;border-radius:5px;background:#ffffff12;display:grid;place-items:center;font-size:10px;font-weight:700}
+#side button span{background:#ffffff12;color:var(--sidetext);border-radius:10px;padding:0 7px;font-size:10px}
+#side button.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px #4f8cff55}#side button.active i,#side button.active span{background:#ffffff33;color:#fff}
+.section{padding:12px 8px 3px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6c7f9c}
+#side details summary{display:flex;cursor:pointer;list-style:none;padding:7px 8px;font-size:12px;font-weight:700;color:#d5deec;border-radius:7px}
+#side details summary:hover{background:var(--side2)}#side details summary::after{content:'▸';margin-left:auto}#side details[open] summary::after{content:'▾'}
+#side details div{margin-left:8px;border-left:1px solid #ffffff14;padding-left:4px}
+.foot{padding:9px 14px;border-top:1px solid #ffffff14;font-size:11px}
+#menu{padding:5px 11px;font-size:15px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--navy)}
+.titlebar{display:flex;gap:10px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:4px solid var(--accent)}
+.card b{display:block;font-size:22px;color:var(--navy)}.card span{color:var(--muted);font-size:12px}
+/* Collapsed sidebar: icon rail */
+body.mini aside{width:58px}
+body.mini .brand div:last-child,body.mini #menuSearch,body.mini .section,body.mini .foot,body.mini summary,body.mini #side button span,body.mini #side button em{display:none}
+body.mini #side details div{margin:0;border:0;padding:0}body.mini #side button{justify-content:center}
+#side button em{font-style:normal}
+@media(max-width:800px){aside{display:none}}
+.topic-table td.ver{width:110px;white-space:nowrap;font-weight:800;color:var(--navy);background:var(--head)!important;border-bottom:2px solid #cbd9e6}
+.ver small{display:block;font-weight:500;color:var(--muted)}
+.lts{display:inline-block;margin-top:3px;font-size:10px;background:var(--green);color:#28633b;border-radius:10px;padding:1px 7px}
+#dataTable col.c0{width:6%}#dataTable col.c1{width:9.5%}#dataTable col.c3{width:11%}#dataTable col.c4{width:19%}#dataTable col.c5{width:24.5%}
+body.full #dataTable col.c0,body.full #dataTable col.c1{width:0}body.full #dataTable col.c3{width:12%}body.full #dataTable col.c4{width:22%}body.full #dataTable col.c5{width:39%}
+#dataTable td.ver{font-weight:800;color:var(--navy);background:var(--head)!important;border-bottom:2px solid #cbd9e6}
+#dataTable td.ver>div{position:sticky;top:40px}.ver small{display:block;font-weight:500;color:var(--muted)}
+#side details button[data-version] em{font-weight:700}
+.sidetools{display:flex;gap:6px;padding:6px 12px 0}.sidetools button{flex:1;background:var(--side2);border-color:#ffffff14;color:#d5deec;font-size:11px;padding:4px}
+.sidetools button:hover{background:#2a3b5c}body.mini .sidetools{display:none}
+.fold{border:0;background:transparent;color:var(--navy);font-weight:800;padding:0;text-align:left}.fold:hover{background:transparent;text-decoration:underline}
+tr.vbar td{background:#dbe8f5!important;border-bottom:1px solid #bfd1e4;padding:5px 8px}
+#headToggle{margin-left:auto;padding:3px 10px;font-size:12px}
+body.slim header p,body.slim .crumb,body.slim header .toolbar,body.slim .view-tabs{display:none}body.slim header{padding:4px 14px}body.slim h1{font-size:15px}
+.cardbar{padding:8px 12px 0}body.nocards #cards{display:none}
+.foldbar{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted);align-items:center}
+.foldbar span{display:flex;gap:4px;align-items:center}.foldbar button{padding:2px 9px;font-size:12px}
+body.slim header .foldbar{display:none}
+.tw{border:0;background:transparent;padding:0 4px 0 0;color:var(--blue);font-weight:800}.tw:hover{background:transparent}
+td.stub{color:var(--muted);font-style:italic}
+/* Columns: narrow Version/Topic, wide Syntax; difficulty sits with the output */
+#dataTable col.c0{width:5%}#dataTable col.c1{width:8%}#dataTable col.c2{width:10%}#dataTable col.c3{width:12%}#dataTable col.c4{width:28%}#dataTable col.c5{width:25%}#dataTable col.c6{width:12%}
+body.full #dataTable col.c2{width:11%}body.full #dataTable col.c3{width:12%}body.full #dataTable col.c4{width:30%}body.full #dataTable col.c5{width:32%}body.full #dataTable col.c6{width:15%}
+#dataTable td.ver,#dataTable td.topic{font-size:11.5px;padding-left:6px;padding-right:4px;overflow-wrap:break-word;hyphens:auto}
+/* Prettier table */
+body{background:#eef2f8}.panel{border-radius:12px;box-shadow:0 4px 18px #1f36521a}
+th{background:linear-gradient(180deg,#1f4673,#173b62);letter-spacing:.02em}
+#dataTable td{padding:9px 8px}tbody tr:hover td{background:#f5f9ff}
+.syntax,pre,.output{font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace;border-radius:8px;line-height:1.6;font-variant-ligatures:none}
+.syntax{background:#fbfcff;border:1px solid #d9e3f5;border-left:3px solid #4f8cff;color:#24324a;padding:8px 10px}
+pre{background:#f8fafc;border:1px solid #e2e8f2;padding:8px 10px}
+.output{background:#f0faf3;border:1px solid #d3ecd9;padding:8px 10px}
+.diff{margin-bottom:6px}
+.k{color:#8b2fc9;font-weight:600}.t{color:#0b6b8a}.s{color:#1a7f37}.n{color:#b35900}.c{color:#7a8699;font-style:italic}.a{color:#a0620a}
+.about{white-space:pre-line}
+#dataTable col.c3{width:17%}#dataTable col.c4{width:23%}#dataTable col.c5{width:25%}
+body.full #dataTable col.c3{width:20%}body.full #dataTable col.c4{width:26%}body.full #dataTable col.c5{width:28%}
+#dataTable col.c0{width:7%}#dataTable col.c1{width:11%}#dataTable col.c2{width:14%}#dataTable col.c3{width:36%}#dataTable col.c4{width:32%}
+body.full #dataTable col.c2{width:18%}body.full #dataTable col.c3{width:45%}body.full #dataTable col.c4{width:37%}
+#dataTable td:nth-last-child(2) .about,.about{white-space:pre-wrap}
+.anno-card{display:flex;align-items:center;gap:10px;margin:8px 8px 0;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#4f8cff,#7b5cff);color:#fff;text-decoration:none}
+.anno-card b{font-size:15px}.anno-card span{opacity:.9;font-size:12px}.anno-card i{margin-left:auto;font-style:normal;font-size:20px}
+body.full .anno-card{display:none}
+#dataTable col.c0{width:6%}#dataTable col.c1{width:10%}#dataTable col.c2{width:15%}#dataTable col.c3{width:15%}#dataTable col.c4{width:35%}#dataTable col.c5{width:19%}#dataTable col.c6{width:0}
+body.full #dataTable col.c2{width:18%}body.full #dataTable col.c3{width:18%}body.full #dataTable col.c4{width:40%}body.full #dataTable col.c5{width:24%}
+.back{display:block;margin:8px 12px 0;color:#d5deec;text-decoration:none;font-size:12px}.back:hover{color:#fff}body.mini .back{display:none}
+.embedded .back,.embedded .anno-card{display:none}
+.pagenav{display:flex;gap:6px;margin-bottom:8px}.pagenav>*{padding:5px 14px;border-radius:7px;font-weight:700;text-decoration:none}
+.pagenav span{background:var(--navy);color:#fff}.pagenav a{background:var(--head);color:var(--navy)}.pagenav a:hover{background:#4f8cff;color:#fff}
+.embedded .pagenav,body.full .pagenav,body.slim .pagenav{display:none}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<aside>
+ <div class="brand"><div class="logo">Q</div><div><b>SQL</b><small>Cheat sheet</small></div></div>
+ <a class="back" href="../index.html">⌂ Home</a>
+ <a class="back" href="sql.html">← SQL notes</a>
+ <input id="menuSearch" type="search" placeholder="Find a topic…" aria-label="Find a topic">
+ <div class="sidetools"><button id="sideOpen">⊞ Expand all</button><button id="sideClose">⊟ Collapse all</button></div>
+ <nav id="side"></nav>
+ <div class="foot" id="foot"></div>
+</aside>
+<main>
+<header>
+ <div class="titlebar"><button id="menu" title="Collapse menu" aria-label="Collapse menu">☰</button><div><h1>SQL Cheat Sheet</h1><div class="crumb" id="crumb"></div></div><button id="headToggle">▲ Hide toolbar</button></div>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="Search command, code or explanation…">
+  <select id="topicFilter"><option value="">All topics</option></select>
+  <select id="versionFilter" aria-label="Level"><option value="">All levels</option></select>
+  <select id="difficulty" hidden><option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+  <button id="full">⛶ Show full</button>
+  <button id="copyVisible">Copy visible rows</button>
+  <button id="reset">Reset</button>
+  <span class="stats" id="stats"></span>
+ </div>
+ <div class="foldbar">
+  <span>Everything: <button data-all="all" data-shut="">⊞ Expand</button><button data-all="all" data-shut="1">⊟ Collapse</button></span>
+  <span>Levels: <button data-all="v" data-shut="">⊞ Expand</button><button data-all="v" data-shut="1">⊟ Collapse</button></span>
+  <span>Topics: <button data-all="t" data-shut="">⊞ Expand</button><button data-all="t" data-shut="1">⊟ Collapse</button></span>
+  <span>Rows: <button data-all="r" data-shut="">⊞ Expand</button><button data-all="r" data-shut="1">⊟ Collapse</button></span>
+  <span>Code: <button data-all="code" data-shut="">⊞ Expand</button><button data-all="code" data-shut="1">⊟ Collapse</button></span>
+  <span>Left panel: <button data-all="side" data-shut="">⊞ Expand</button><button data-all="side" data-shut="1">⊟ Collapse</button></span>
+  <span>Summary: <button data-all="cards" data-shut="">⊞ Expand</button><button data-all="cards" data-shut="1">⊟ Collapse</button></span>
+ </div>
+ <nav class="view-tabs" aria-label="Table views">
+  <button class="view-tab" data-view="topics">Dashboard</button>
+  <button class="view-tab" data-view="programs">Commands</button>
+ </nav>
+</header>
+<section class="panel" id="topicPanel">
+ <div class="cardbar"><button class="fold" id="cardToggle">▾ Summary</button></div>
+ <div class="cards" id="cards"></div>
+ <table class="topic-table">
+  <thead><tr><th style="width:110px">Level</th><th style="width:240px">Topic</th><th>Commands</th><th style="width:110px">Commands</th></tr></thead>
+  <tbody id="topicBody"></tbody>
+ </table>
+</section>
+<div class="panel" id="programPanel">
+ <table id="dataTable">
+  <colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+  <thead><tr id="headRow"></tr></thead>
+  <tbody id="tbody"></tbody>
+ </table>
+ <div class="empty" id="empty">No matching rows. Try another search or reset the filters.</div>
+</div>
+</main>
+<script>
+const DATA = [{"id":"01)","version":"1","topic":"01. Query","subtopic":"SELECT","concept":"Reads rows","syntax":"SELECT ename, salary FROM emp;","example":"SELECT ename, salary FROM emp;","why":"Returns two columns for every employee.","difficulty":"","tag":""},{"id":"02)","version":"1","topic":"01. Query","subtopic":"DISTINCT","concept":"Removes duplicates","syntax":"SELECT DISTINCT dept_id FROM emp;","example":"SELECT DISTINCT dept_id FROM emp;","why":"Each department id appears once.","difficulty":"","tag":""},{"id":"03)","version":"1","topic":"01. Query","subtopic":"Column alias","concept":"Renames a result column","syntax":"SELECT salary * 12 AS annual FROM emp;","example":"SELECT salary * 12 AS annual FROM emp;","why":"The calculated column is called annual.","difficulty":"","tag":""},{"id":"04)","version":"1","topic":"01. Query","subtopic":"Concatenation","concept":"Joins text","syntax":"SELECT ename || ' - ' || job FROM emp;","example":"SELECT ename || ' - ' || job FROM emp;","why":"Produces text such as Asha - CLERK.","difficulty":"","tag":""},{"id":"05)","version":"1","topic":"01. Query","subtopic":"DUAL","concept":"One row table for calculations","syntax":"SELECT 2 * 21, SYSDATE FROM dual;","example":"SELECT 2 * 21, SYSDATE FROM dual;","why":"Oracle needs a FROM clause here (optional from 23ai).","difficulty":"","tag":""},{"id":"06)","version":"1","topic":"02. Filter and sort","subtopic":"WHERE","concept":"Filters rows","syntax":"SELECT * FROM emp WHERE salary > 5000;","example":"SELECT * FROM emp WHERE salary > 5000;","why":"Only rows above 5000.","difficulty":"","tag":""},{"id":"07)","version":"1","topic":"02. Filter and sort","subtopic":"AND, OR, NOT","concept":"Combines conditions","syntax":"SELECT * FROM emp\nWHERE dept_id = 10 AND NOT job = 'CLERK';","example":"SELECT * FROM emp\nWHERE dept_id = 10 AND NOT job = 'CLERK';","why":"Department 10 except clerks.","difficulty":"","tag":""},{"id":"08)","version":"1","topic":"02. Filter and sort","subtopic":"IN","concept":"Matches any value in a list","syntax":"SELECT * FROM emp WHERE dept_id IN (10, 20);","example":"SELECT * FROM emp WHERE dept_id IN (10, 20);","why":"Same as two conditions joined by OR.","difficulty":"","tag":""},{"id":"09)","version":"1","topic":"02. Filter and sort","subtopic":"BETWEEN","concept":"Range, both ends included","syntax":"SELECT * FROM emp WHERE salary BETWEEN 3000 AND 5000;","example":"SELECT * FROM emp WHERE salary BETWEEN 3000 AND 5000;","why":"Includes 3000 and 5000.","difficulty":"","tag":""},{"id":"10)","version":"1","topic":"02. Filter and sort","subtopic":"LIKE","concept":"Pattern match","syntax":"SELECT * FROM emp WHERE ename LIKE '_a%';","example":"SELECT * FROM emp WHERE ename LIKE '_a%';","why":"Names with a as the second letter.","difficulty":"","tag":""},{"id":"11)","version":"1","topic":"02. Filter and sort","subtopic":"IS NULL","concept":"Tests for missing values","syntax":"SELECT * FROM emp WHERE comm IS NOT NULL;","example":"SELECT * FROM emp WHERE comm IS NOT NULL;","why":"Rows that have a commission.","difficulty":"","tag":""},{"id":"12)","version":"1","topic":"02. Filter and sort","subtopic":"ORDER BY","concept":"Sorts the result","syntax":"SELECT * FROM emp ORDER BY dept_id, salary DESC;","example":"SELECT * FROM emp ORDER BY dept_id, salary DESC;","why":"By department, highest paid first.","difficulty":"","tag":""},{"id":"13)","version":"1","topic":"02. Filter and sort","subtopic":"FETCH FIRST","concept":"Limits rows","syntax":"SELECT * FROM emp ORDER BY emp_id\nOFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY;","example":"SELECT * FROM emp ORDER BY emp_id\nOFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY;","why":"Returns the second page of 10 rows.","difficulty":"","tag":""},{"id":"14)","version":"1","topic":"02. Filter and sort","subtopic":"ROWNUM","concept":"Older Oracle row limit","syntax":"SELECT * FROM (SELECT * FROM emp ORDER BY salary DESC)\nWHERE ROWNUM <= 3;","example":"SELECT * FROM (SELECT * FROM emp ORDER BY salary DESC)\nWHERE ROWNUM <= 3;","why":"Sort inside first, then take three.","difficulty":"","tag":""},{"id":"15)","version":"1","topic":"03. Functions","subtopic":"UPPER, LOWER, INITCAP","concept":"Changes letter case","syntax":"SELECT INITCAP('asha rao') FROM dual;","example":"SELECT INITCAP('asha rao') FROM dual;","why":"Gives Asha Rao.","difficulty":"","tag":""},{"id":"16)","version":"1","topic":"03. Functions","subtopic":"SUBSTR","concept":"Part of a text","syntax":"SELECT SUBSTR('Database', 1, 4) FROM dual;","example":"SELECT SUBSTR('Database', 1, 4) FROM dual;","why":"Gives Data.","difficulty":"","tag":""},{"id":"17)","version":"1","topic":"03. Functions","subtopic":"INSTR","concept":"Position of text","syntax":"SELECT INSTR('a@b.com', '@') FROM dual;","example":"SELECT INSTR('a@b.com', '@') FROM dual;","why":"Gives 2.","difficulty":"","tag":""},{"id":"18)","version":"1","topic":"03. Functions","subtopic":"LENGTH","concept":"Number of characters","syntax":"SELECT LENGTH('SQL') FROM dual;","example":"SELECT LENGTH('SQL') FROM dual;","why":"Gives 3.","difficulty":"","tag":""},{"id":"19)","version":"1","topic":"03. Functions","subtopic":"TRIM, LPAD, RPAD","concept":"Removes or adds characters","syntax":"SELECT TRIM('  hi '), LPAD('7', 3, '0') FROM dual;","example":"SELECT TRIM('  hi '), LPAD('7', 3, '0') FROM dual;","why":"Gives hi and 007.","difficulty":"","tag":""},{"id":"20)","version":"1","topic":"03. Functions","subtopic":"REPLACE","concept":"Replaces text","syntax":"SELECT REPLACE('2026-01', '-', '/') FROM dual;","example":"SELECT REPLACE('2026-01', '-', '/') FROM dual;","why":"Gives 2026/01.","difficulty":"","tag":""},{"id":"21)","version":"1","topic":"03. Functions","subtopic":"ROUND, TRUNC, MOD","concept":"Number operations","syntax":"SELECT ROUND(15.56, 1), TRUNC(15.56), MOD(7, 3) FROM dual;","example":"SELECT ROUND(15.56, 1), TRUNC(15.56), MOD(7, 3) FROM dual;","why":"Gives 15.6, 15 and 1.","difficulty":"","tag":""},{"id":"22)","version":"1","topic":"03. Functions","subtopic":"NVL","concept":"Replaces NULL","syntax":"SELECT NVL(comm, 0) FROM emp;","example":"SELECT NVL(comm, 0) FROM emp;","why":"Shows 0 when there is no commission.","difficulty":"","tag":""},{"id":"23)","version":"1","topic":"03. Functions","subtopic":"NVL2","concept":"Different value for NULL and not NULL","syntax":"SELECT NVL2(comm, 'yes', 'no') FROM emp;","example":"SELECT NVL2(comm, 'yes', 'no') FROM emp;","why":"yes when comm has a value.","difficulty":"","tag":""},{"id":"24)","version":"1","topic":"03. Functions","subtopic":"COALESCE","concept":"First value that is not NULL","syntax":"SELECT COALESCE(mobile, phone, 'none') FROM contact;","example":"SELECT COALESCE(mobile, phone, 'none') FROM contact;","why":"Tries each in order.","difficulty":"","tag":""},{"id":"25)","version":"1","topic":"03. Functions","subtopic":"NULLIF","concept":"NULL when two values are equal","syntax":"SELECT total / NULLIF(qty, 0) FROM sales;","example":"SELECT total / NULLIF(qty, 0) FROM sales;","why":"Avoids divide by zero.","difficulty":"","tag":""},{"id":"26)","version":"1","topic":"03. Functions","subtopic":"CASE","concept":"If/else in a query","syntax":"SELECT CASE WHEN salary > 5000 THEN 'High' ELSE 'Low' END FROM emp;","example":"SELECT CASE WHEN salary > 5000 THEN 'High' ELSE 'Low' END FROM emp;","why":"Labels each row.","difficulty":"","tag":""},{"id":"27)","version":"1","topic":"03. Functions","subtopic":"DECODE","concept":"Oracle value mapping","syntax":"SELECT DECODE(dept_id, 10, 'IT', 20, 'HR', 'Other') FROM emp;","example":"SELECT DECODE(dept_id, 10, 'IT', 20, 'HR', 'Other') FROM emp;","why":"Maps ids to names.","difficulty":"","tag":""},{"id":"28)","version":"1","topic":"04. Dates","subtopic":"TO_CHAR","concept":"Date or number to text","syntax":"SELECT TO_CHAR(SYSDATE, 'DD-MM-YYYY HH24:MI') FROM dual;","example":"SELECT TO_CHAR(SYSDATE, 'DD-MM-YYYY HH24:MI') FROM dual;","why":"Formats the current time.","difficulty":"","tag":""},{"id":"29)","version":"1","topic":"04. Dates","subtopic":"TO_DATE","concept":"Text to date","syntax":"SELECT TO_DATE('31-12-2026', 'DD-MM-YYYY') FROM dual;","example":"SELECT TO_DATE('31-12-2026', 'DD-MM-YYYY') FROM dual;","why":"Always give the format.","difficulty":"","tag":""},{"id":"30)","version":"1","topic":"04. Dates","subtopic":"Date arithmetic","concept":"Adds or subtracts days","syntax":"SELECT SYSDATE + 7, SYSDATE - hire_date FROM emp;","example":"SELECT SYSDATE + 7, SYSDATE - hire_date FROM emp;","why":"Next week, and days since hiring.","difficulty":"","tag":""},{"id":"31)","version":"1","topic":"04. Dates","subtopic":"ADD_MONTHS, MONTHS_BETWEEN","concept":"Month calculations","syntax":"SELECT ADD_MONTHS(SYSDATE, 3), MONTHS_BETWEEN(SYSDATE, hire_date) FROM emp;","example":"SELECT ADD_MONTHS(SYSDATE, 3), MONTHS_BETWEEN(SYSDATE, hire_date) FROM emp;","why":"Three months ahead, and service in months.","difficulty":"","tag":""},{"id":"32)","version":"1","topic":"04. Dates","subtopic":"EXTRACT","concept":"Part of a date","syntax":"SELECT EXTRACT(YEAR FROM hire_date) FROM emp;","example":"SELECT EXTRACT(YEAR FROM hire_date) FROM emp;","why":"Gives the year.","difficulty":"","tag":""},{"id":"33)","version":"1","topic":"04. Dates","subtopic":"TRUNC date","concept":"Cuts to day, month or year","syntax":"SELECT TRUNC(SYSDATE, 'MM') FROM dual;","example":"SELECT TRUNC(SYSDATE, 'MM') FROM dual;","why":"First day of this month.","difficulty":"","tag":""},{"id":"34)","version":"2","topic":"05. Grouping","subtopic":"COUNT","concept":"Counts rows","syntax":"SELECT COUNT(*), COUNT(DISTINCT job) FROM emp;","example":"SELECT COUNT(*), COUNT(DISTINCT job) FROM emp;","why":"All rows, and number of different jobs.","difficulty":"","tag":""},{"id":"35)","version":"2","topic":"05. Grouping","subtopic":"SUM, AVG, MIN, MAX","concept":"Totals and limits","syntax":"SELECT SUM(salary), AVG(salary), MIN(salary), MAX(salary) FROM emp;","example":"SELECT SUM(salary), AVG(salary), MIN(salary), MAX(salary) FROM emp;","why":"NULL values are ignored.","difficulty":"","tag":""},{"id":"36)","version":"2","topic":"05. Grouping","subtopic":"GROUP BY","concept":"One result per group","syntax":"SELECT dept_id, COUNT(*) FROM emp GROUP BY dept_id;","example":"SELECT dept_id, COUNT(*) FROM emp GROUP BY dept_id;","why":"Staff count per department.","difficulty":"","tag":""},{"id":"37)","version":"2","topic":"05. Grouping","subtopic":"HAVING","concept":"Filters groups","syntax":"SELECT dept_id FROM emp GROUP BY dept_id HAVING COUNT(*) > 5;","example":"SELECT dept_id FROM emp GROUP BY dept_id HAVING COUNT(*) > 5;","why":"Departments with more than five.","difficulty":"","tag":""},{"id":"38)","version":"2","topic":"05. Grouping","subtopic":"ROLLUP","concept":"Adds subtotals","syntax":"SELECT dept_id, job, SUM(salary)\nFROM emp GROUP BY ROLLUP (dept_id, job);","example":"SELECT dept_id, job, SUM(salary)\nFROM emp GROUP BY ROLLUP (dept_id, job);","why":"Includes totals per department and overall.","difficulty":"","tag":""},{"id":"39)","version":"2","topic":"05. Grouping","subtopic":"LISTAGG","concept":"Joins group values into one text","syntax":"SELECT dept_id, LISTAGG(ename, ', ') WITHIN GROUP (ORDER BY ename)\nFROM emp GROUP BY dept_id;","example":"SELECT dept_id, LISTAGG(ename, ', ') WITHIN GROUP (ORDER BY ename)\nFROM emp GROUP BY dept_id;","why":"One line of names per department.","difficulty":"","tag":""},{"id":"40)","version":"2","topic":"06. Joins","subtopic":"INNER JOIN","concept":"Matching rows only","syntax":"SELECT e.ename, d.dname FROM emp e\nJOIN dept d ON d.dept_id = e.dept_id;","example":"SELECT e.ename, d.dname FROM emp e\nJOIN dept d ON d.dept_id = e.dept_id;","why":"Employees with a department.","difficulty":"","tag":""},{"id":"41)","version":"2","topic":"06. Joins","subtopic":"LEFT JOIN","concept":"All left rows","syntax":"SELECT d.dname, e.ename FROM dept d\nLEFT JOIN emp e ON e.dept_id = d.dept_id;","example":"SELECT d.dname, e.ename FROM dept d\nLEFT JOIN emp e ON e.dept_id = d.dept_id;","why":"Departments without staff appear too.","difficulty":"","tag":""},{"id":"42)","version":"2","topic":"06. Joins","subtopic":"RIGHT JOIN","concept":"All right rows","syntax":"SELECT e.ename, d.dname FROM emp e\nRIGHT JOIN dept d ON d.dept_id = e.dept_id;","example":"SELECT e.ename, d.dname FROM emp e\nRIGHT JOIN dept d ON d.dept_id = e.dept_id;","why":"All departments are kept.","difficulty":"","tag":""},{"id":"43)","version":"2","topic":"06. Joins","subtopic":"FULL JOIN","concept":"All rows of both","syntax":"SELECT e.ename, d.dname FROM emp e\nFULL JOIN dept d ON d.dept_id = e.dept_id;","example":"SELECT e.ename, d.dname FROM emp e\nFULL JOIN dept d ON d.dept_id = e.dept_id;","why":"Unmatched rows show NULL.","difficulty":"","tag":""},{"id":"44)","version":"2","topic":"06. Joins","subtopic":"CROSS JOIN","concept":"Every combination","syntax":"SELECT s.size_name, c.color FROM sizes s CROSS JOIN colors c;","example":"SELECT s.size_name, c.color FROM sizes s CROSS JOIN colors c;","why":"3 sizes and 4 colors give 12 rows.","difficulty":"","tag":""},{"id":"45)","version":"2","topic":"06. Joins","subtopic":"Self join","concept":"Table joined to itself","syntax":"SELECT e.ename, m.ename AS manager FROM emp e\nJOIN emp m ON m.emp_id = e.mgr_id;","example":"SELECT e.ename, m.ename AS manager FROM emp e\nJOIN emp m ON m.emp_id = e.mgr_id;","why":"Shows each manager.","difficulty":"","tag":""},{"id":"46)","version":"2","topic":"06. Joins","subtopic":"Anti join","concept":"Rows with no match","syntax":"SELECT * FROM dept d\nWHERE NOT EXISTS (SELECT 1 FROM emp e WHERE e.dept_id = d.dept_id);","example":"SELECT * FROM dept d\nWHERE NOT EXISTS (SELECT 1 FROM emp e WHERE e.dept_id = d.dept_id);","why":"Departments with no employees.","difficulty":"","tag":""},{"id":"47)","version":"2","topic":"07. Subqueries and sets","subtopic":"Subquery","concept":"Query inside a query","syntax":"SELECT * FROM emp WHERE salary = (SELECT MAX(salary) FROM emp);","example":"SELECT * FROM emp WHERE salary = (SELECT MAX(salary) FROM emp);","why":"The highest paid.","difficulty":"","tag":""},{"id":"48)","version":"2","topic":"07. Subqueries and sets","subtopic":"EXISTS","concept":"True if any row is found","syntax":"SELECT * FROM dept d\nWHERE EXISTS (SELECT 1 FROM emp e WHERE e.dept_id = d.dept_id);","example":"SELECT * FROM dept d\nWHERE EXISTS (SELECT 1 FROM emp e WHERE e.dept_id = d.dept_id);","why":"Departments that have staff.","difficulty":"","tag":""},{"id":"49)","version":"2","topic":"07. Subqueries and sets","subtopic":"ANY, ALL","concept":"Compares with a list","syntax":"SELECT * FROM emp\nWHERE salary > ALL (SELECT salary FROM emp WHERE dept_id = 10);","example":"SELECT * FROM emp\nWHERE salary > ALL (SELECT salary FROM emp WHERE dept_id = 10);","why":"Earns more than everyone in department 10.","difficulty":"","tag":""},{"id":"50)","version":"2","topic":"07. Subqueries and sets","subtopic":"WITH","concept":"Named subquery","syntax":"WITH rich AS (SELECT * FROM emp WHERE salary > 8000)\nSELECT COUNT(*) FROM rich;","example":"WITH rich AS (SELECT * FROM emp WHERE salary > 8000)\nSELECT COUNT(*) FROM rich;","why":"Makes long queries readable.","difficulty":"","tag":""},{"id":"51)","version":"2","topic":"07. Subqueries and sets","subtopic":"UNION","concept":"Combines, removing duplicates","syntax":"SELECT city FROM customers UNION SELECT city FROM suppliers;","example":"SELECT city FROM customers UNION SELECT city FROM suppliers;","why":"Each city once.","difficulty":"","tag":""},{"id":"52)","version":"2","topic":"07. Subqueries and sets","subtopic":"UNION ALL","concept":"Combines, keeping duplicates","syntax":"SELECT city FROM customers UNION ALL SELECT city FROM suppliers;","example":"SELECT city FROM customers UNION ALL SELECT city FROM suppliers;","why":"Faster than UNION.","difficulty":"","tag":""},{"id":"53)","version":"2","topic":"07. Subqueries and sets","subtopic":"INTERSECT","concept":"Rows in both","syntax":"SELECT city FROM customers INTERSECT SELECT city FROM suppliers;","example":"SELECT city FROM customers INTERSECT SELECT city FROM suppliers;","why":"Cities with both.","difficulty":"","tag":""},{"id":"54)","version":"2","topic":"07. Subqueries and sets","subtopic":"MINUS","concept":"Rows only in the first","syntax":"SELECT city FROM customers MINUS SELECT city FROM suppliers;","example":"SELECT city FROM customers MINUS SELECT city FROM suppliers;","why":"Called EXCEPT in many databases.","difficulty":"","tag":""},{"id":"55)","version":"2","topic":"08. Window functions","subtopic":"ROW_NUMBER","concept":"Unique sequence per group","syntax":"SELECT ename, ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) rn\nFROM emp;","example":"SELECT ename, ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) rn\nFROM emp;","why":"1, 2, 3 within each department.","difficulty":"","tag":""},{"id":"56)","version":"2","topic":"08. Window functions","subtopic":"RANK, DENSE_RANK","concept":"Ranking with ties","syntax":"SELECT ename, RANK() OVER (ORDER BY salary DESC) r,\n       DENSE_RANK() OVER (ORDER BY salary DESC) dr FROM emp;","example":"SELECT ename, RANK() OVER (ORDER BY salary DESC) r,\n       DENSE_RANK() OVER (ORDER BY salary DESC) dr FROM emp;","why":"After a tie RANK skips numbers, DENSE_RANK does not.","difficulty":"","tag":""},{"id":"57)","version":"2","topic":"08. Window functions","subtopic":"NTILE","concept":"Splits into buckets","syntax":"SELECT ename, NTILE(4) OVER (ORDER BY salary) AS quartile FROM emp;","example":"SELECT ename, NTILE(4) OVER (ORDER BY salary) AS quartile FROM emp;","why":"Four roughly equal groups.","difficulty":"","tag":""},{"id":"58)","version":"2","topic":"08. Window functions","subtopic":"LAG, LEAD","concept":"Previous or next row","syntax":"SELECT ename, LAG(salary) OVER (ORDER BY hire_date),\n       LEAD(salary) OVER (ORDER BY hire_date) FROM emp;","example":"SELECT ename, LAG(salary) OVER (ORDER BY hire_date),\n       LEAD(salary) OVER (ORDER BY hire_date) FROM emp;","why":"Compares neighbouring rows.","difficulty":"","tag":""},{"id":"59)","version":"2","topic":"08. Window functions","subtopic":"Running total","concept":"Cumulative sum","syntax":"SELECT emp_id, SUM(salary) OVER (ORDER BY emp_id) FROM emp;","example":"SELECT emp_id, SUM(salary) OVER (ORDER BY emp_id) FROM emp;","why":"Adds up row by row.","difficulty":"","tag":""},{"id":"60)","version":"3","topic":"09. Data changes","subtopic":"INSERT","concept":"Adds a row","syntax":"INSERT INTO dept (dept_id, dname) VALUES (60, 'Sales');","example":"INSERT INTO dept (dept_id, dname) VALUES (60, 'Sales');","why":"Always list the columns.","difficulty":"","tag":""},{"id":"61)","version":"3","topic":"09. Data changes","subtopic":"INSERT from SELECT","concept":"Copies rows","syntax":"INSERT INTO emp_archive SELECT * FROM emp WHERE dept_id = 60;","example":"INSERT INTO emp_archive SELECT * FROM emp WHERE dept_id = 60;","why":"Both tables need matching columns.","difficulty":"","tag":""},{"id":"62)","version":"3","topic":"09. Data changes","subtopic":"UPDATE","concept":"Changes rows","syntax":"UPDATE emp SET salary = salary + 500 WHERE emp_id = 7;","example":"UPDATE emp SET salary = salary + 500 WHERE emp_id = 7;","why":"Without WHERE every row changes.","difficulty":"","tag":""},{"id":"63)","version":"3","topic":"09. Data changes","subtopic":"DELETE","concept":"Removes rows","syntax":"DELETE FROM emp WHERE emp_id = 7;","example":"DELETE FROM emp WHERE emp_id = 7;","why":"Can be rolled back before commit.","difficulty":"","tag":""},{"id":"64)","version":"3","topic":"09. Data changes","subtopic":"MERGE","concept":"Insert or update","syntax":"MERGE INTO stock s USING delivery d ON (s.item = d.item)\nWHEN MATCHED THEN UPDATE SET s.qty = s.qty + d.qty\nWHEN NOT MATCHED THEN INSERT (item, qty) VALUES (d.item, d.qty);","example":"MERGE INTO stock s USING delivery d ON (s.item = d.item)\nWHEN MATCHED THEN UPDATE SET s.qty = s.qty + d.qty\nWHEN NOT MATCHED THEN INSERT (item, qty) VALUES (d.item, d.qty);","why":"Also called upsert.","difficulty":"","tag":""},{"id":"65)","version":"3","topic":"10. Transactions and access","subtopic":"COMMIT","concept":"Saves changes","syntax":"COMMIT;","example":"COMMIT;","why":"Makes changes permanent and visible to others.","difficulty":"","tag":""},{"id":"66)","version":"3","topic":"10. Transactions and access","subtopic":"ROLLBACK","concept":"Undoes changes","syntax":"ROLLBACK;","example":"ROLLBACK;","why":"Returns to the last commit.","difficulty":"","tag":""},{"id":"67)","version":"3","topic":"10. Transactions and access","subtopic":"SAVEPOINT","concept":"Partial undo point","syntax":"SAVEPOINT a;\nROLLBACK TO a;","example":"SAVEPOINT a;\nROLLBACK TO a;","why":"Undoes only what came after a.","difficulty":"","tag":""},{"id":"68)","version":"3","topic":"10. Transactions and access","subtopic":"SELECT FOR UPDATE","concept":"Locks rows","syntax":"SELECT * FROM account WHERE id = 1 FOR UPDATE;","example":"SELECT * FROM account WHERE id = 1 FOR UPDATE;","why":"Others wait to change the row until you commit.","difficulty":"","tag":""},{"id":"69)","version":"3","topic":"10. Transactions and access","subtopic":"GRANT","concept":"Gives a privilege","syntax":"GRANT SELECT ON emp TO analyst;","example":"GRANT SELECT ON emp TO analyst;","why":"analyst can read emp.","difficulty":"","tag":""},{"id":"70)","version":"3","topic":"10. Transactions and access","subtopic":"REVOKE","concept":"Removes a privilege","syntax":"REVOKE SELECT ON emp FROM analyst;","example":"REVOKE SELECT ON emp FROM analyst;","why":"Takes the access back.","difficulty":"","tag":""},{"id":"71)","version":"3","topic":"11. Tables and constraints","subtopic":"CREATE TABLE","concept":"Makes a table","syntax":"CREATE TABLE item (\n  id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name VARCHAR2(50) NOT NULL);","example":"CREATE TABLE item (\n  id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name VARCHAR2(50) NOT NULL);","why":"id is numbered automatically (12c+).","difficulty":"","tag":""},{"id":"72)","version":"3","topic":"11. Tables and constraints","subtopic":"CREATE TABLE AS","concept":"Copies structure and data","syntax":"CREATE TABLE emp_copy AS SELECT * FROM emp;","example":"CREATE TABLE emp_copy AS SELECT * FROM emp;","why":"Keys and indexes are not copied.","difficulty":"","tag":""},{"id":"73)","version":"3","topic":"11. Tables and constraints","subtopic":"ALTER ADD","concept":"Adds a column","syntax":"ALTER TABLE emp ADD (email VARCHAR2(100));","example":"ALTER TABLE emp ADD (email VARCHAR2(100));","why":"Existing rows get NULL.","difficulty":"","tag":""},{"id":"74)","version":"3","topic":"11. Tables and constraints","subtopic":"ALTER MODIFY","concept":"Changes a column","syntax":"ALTER TABLE emp MODIFY (ename VARCHAR2(100));","example":"ALTER TABLE emp MODIFY (ename VARCHAR2(100));","why":"Widens the column.","difficulty":"","tag":""},{"id":"75)","version":"3","topic":"11. Tables and constraints","subtopic":"ALTER DROP, RENAME","concept":"Removes or renames a column","syntax":"ALTER TABLE emp DROP COLUMN email;\nALTER TABLE emp RENAME COLUMN ename TO full_name;","example":"ALTER TABLE emp DROP COLUMN email;\nALTER TABLE emp RENAME COLUMN ename TO full_name;","why":"These change the table structure.","difficulty":"","tag":""},{"id":"76)","version":"3","topic":"11. Tables and constraints","subtopic":"PRIMARY KEY","concept":"Unique row identifier","syntax":"ALTER TABLE item ADD CONSTRAINT pk_item PRIMARY KEY (id);","example":"ALTER TABLE item ADD CONSTRAINT pk_item PRIMARY KEY (id);","why":"Unique and not null. One per table.","difficulty":"","tag":""},{"id":"77)","version":"3","topic":"11. Tables and constraints","subtopic":"FOREIGN KEY","concept":"Link to a parent table","syntax":"ALTER TABLE emp ADD CONSTRAINT fk_dept\nFOREIGN KEY (dept_id) REFERENCES dept (dept_id) ON DELETE SET NULL;","example":"ALTER TABLE emp ADD CONSTRAINT fk_dept\nFOREIGN KEY (dept_id) REFERENCES dept (dept_id) ON DELETE SET NULL;","why":"Deleting a department empties the column.","difficulty":"","tag":""},{"id":"78)","version":"3","topic":"11. Tables and constraints","subtopic":"UNIQUE, CHECK","concept":"Data rules","syntax":"ALTER TABLE emp ADD CONSTRAINT uq_email UNIQUE (email);\nALTER TABLE emp ADD CONSTRAINT ck_sal CHECK (salary > 0);","example":"ALTER TABLE emp ADD CONSTRAINT uq_email UNIQUE (email);\nALTER TABLE emp ADD CONSTRAINT ck_sal CHECK (salary > 0);","why":"Bad data is rejected.","difficulty":"","tag":""},{"id":"79)","version":"3","topic":"11. Tables and constraints","subtopic":"TRUNCATE","concept":"Empties a table","syntax":"TRUNCATE TABLE emp_copy;","example":"TRUNCATE TABLE emp_copy;","why":"Fast, and cannot be rolled back.","difficulty":"","tag":""},{"id":"80)","version":"3","topic":"11. Tables and constraints","subtopic":"DROP TABLE","concept":"Removes a table","syntax":"DROP TABLE emp_copy;","example":"DROP TABLE emp_copy;","why":"Data and structure are removed.","difficulty":"","tag":""},{"id":"81)","version":"4","topic":"12. Objects and performance","subtopic":"CREATE VIEW","concept":"Saved query","syntax":"CREATE OR REPLACE VIEW v_it AS SELECT * FROM emp WHERE dept_id = 10;","example":"CREATE OR REPLACE VIEW v_it AS SELECT * FROM emp WHERE dept_id = 10;","why":"Query it like a table.","difficulty":"","tag":""},{"id":"82)","version":"4","topic":"12. Objects and performance","subtopic":"Materialized view","concept":"Stored query result","syntax":"CREATE MATERIALIZED VIEW mv_pay AS\nSELECT dept_id, SUM(salary) total FROM emp GROUP BY dept_id;","example":"CREATE MATERIALIZED VIEW mv_pay AS\nSELECT dept_id, SUM(salary) total FROM emp GROUP BY dept_id;","why":"Faster reads; must be refreshed.","difficulty":"","tag":""},{"id":"83)","version":"4","topic":"12. Objects and performance","subtopic":"SEQUENCE","concept":"Number generator","syntax":"CREATE SEQUENCE item_seq;\nSELECT item_seq.NEXTVAL FROM dual;","example":"CREATE SEQUENCE item_seq;\nSELECT item_seq.NEXTVAL FROM dual;","why":"Each call gives a new number.","difficulty":"","tag":""},{"id":"84)","version":"4","topic":"12. Objects and performance","subtopic":"SYNONYM","concept":"Another name","syntax":"CREATE SYNONYM staff FOR hr.emp;","example":"CREATE SYNONYM staff FOR hr.emp;","why":"Use staff instead of hr.emp.","difficulty":"","tag":""},{"id":"85)","version":"4","topic":"12. Objects and performance","subtopic":"CREATE INDEX","concept":"Speeds up searches","syntax":"CREATE INDEX ix_name ON emp (ename);","example":"CREATE INDEX ix_name ON emp (ename);","why":"Helps conditions on ename.","difficulty":"","tag":""},{"id":"86)","version":"4","topic":"12. Objects and performance","subtopic":"Unique and composite index","concept":"Index on several columns","syntax":"CREATE UNIQUE INDEX ix_dn ON emp (dept_id, ename);","example":"CREATE UNIQUE INDEX ix_dn ON emp (dept_id, ename);","why":"Also prevents duplicate pairs.","difficulty":"","tag":""},{"id":"87)","version":"4","topic":"12. Objects and performance","subtopic":"EXPLAIN PLAN","concept":"Shows how a query runs","syntax":"EXPLAIN PLAN FOR SELECT * FROM emp WHERE ename = 'Asha';\nSELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);","example":"EXPLAIN PLAN FOR SELECT * FROM emp WHERE ename = 'Asha';\nSELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);","why":"Check whether an index is used.","difficulty":"","tag":""},{"id":"88)","version":"4","topic":"13. Common queries","subtopic":"Nth highest","concept":"Second highest salary","syntax":"SELECT MAX(salary) FROM emp\nWHERE salary < (SELECT MAX(salary) FROM emp);","example":"SELECT MAX(salary) FROM emp\nWHERE salary < (SELECT MAX(salary) FROM emp);","why":"The largest value below the maximum.","difficulty":"","tag":""},{"id":"89)","version":"4","topic":"13. Common queries","subtopic":"Top N per group","concept":"Two best paid per department","syntax":"SELECT * FROM (SELECT e.*, DENSE_RANK() OVER\n  (PARTITION BY dept_id ORDER BY salary DESC) r FROM emp e)\nWHERE r <= 2;","example":"SELECT * FROM (SELECT e.*, DENSE_RANK() OVER\n  (PARTITION BY dept_id ORDER BY salary DESC) r FROM emp e)\nWHERE r <= 2;","why":"Rank first, then filter.","difficulty":"","tag":""},{"id":"90)","version":"4","topic":"13. Common queries","subtopic":"Find duplicates","concept":"Repeated values","syntax":"SELECT email, COUNT(*) FROM emp GROUP BY email HAVING COUNT(*) > 1;","example":"SELECT email, COUNT(*) FROM emp GROUP BY email HAVING COUNT(*) > 1;","why":"Lists emails used more than once.","difficulty":"","tag":""},{"id":"91)","version":"4","topic":"13. Common queries","subtopic":"Delete duplicates","concept":"Keeps one copy","syntax":"DELETE FROM emp WHERE ROWID NOT IN\n  (SELECT MIN(ROWID) FROM emp GROUP BY email);","example":"DELETE FROM emp WHERE ROWID NOT IN\n  (SELECT MIN(ROWID) FROM emp GROUP BY email);","why":"Test with SELECT first.","difficulty":"","tag":""},{"id":"92)","version":"4","topic":"13. Common queries","subtopic":"Hierarchy","concept":"Manager tree","syntax":"SELECT LEVEL, ename FROM emp\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;","example":"SELECT LEVEL, ename FROM emp\nSTART WITH mgr_id IS NULL\nCONNECT BY PRIOR emp_id = mgr_id;","why":"LEVEL is the depth in the tree.","difficulty":"","tag":""},{"id":"93)","version":"4","topic":"13. Common queries","subtopic":"PIVOT","concept":"Rows into columns","syntax":"SELECT * FROM (SELECT dept_id, job FROM emp)\nPIVOT (COUNT(*) FOR job IN ('CLERK' AS clerk, 'MANAGER' AS manager));","example":"SELECT * FROM (SELECT dept_id, job FROM emp)\nPIVOT (COUNT(*) FOR job IN ('CLERK' AS clerk, 'MANAGER' AS manager));","why":"One column per job.","difficulty":"","tag":""}];
+const $=id=>document.getElementById(id);
+const tbody=$('tbody'),topicFilter=$('topicFilter');
+DATA.sort((a,b)=>a.version-b.version);
+const topics=[...new Set(DATA.map(r=>r.topic))];
+const versions=[...new Set(DATA.map(r=>r.version))];
+const LEVELS={"1":"Queries","2":"Joins and advanced","3":"Data and tables","4":"Performance and recipes"};
+const badge=()=>'';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let allOpen=false,view='programs';
+const collapsed=new Set(),shutTopics=new Set(),shutRows=new Set();
+const tw=(kind,key,shut)=>`<button class="fold tw" data-${kind}="${esc(key)}" title="${shut?'Expand':'Collapse'}">${shut?'▸':'▾'}</button>`;
+const foldButton=(v,n)=>`<button class="fold" data-fold="${v}">${collapsed.has(v)?'▸':'▾'} ${LEVELS[v]} · ${n} commands</button>`;
+const isFull=()=>document.body.classList.contains('full');
+topics.forEach(t=>topicFilter.add(new Option(t,t)));
+versions.forEach(v=>$('versionFilter').add(new Option(LEVELS[v],v)));
+const count=f=>DATA.filter(f).length;
+const item=(topic,icon,label,n)=>`<button data-topic="${esc(topic)}" title="${esc(label)}"><i>${icon}</i><em>${esc(label)}</em><span>${n}</span></button>`;
+$('side').innerHTML='<div class="section">Main</div><button id="dash" title="Dashboard"><i>▦</i><em>Dashboard</em></button>'+item('','≡','All commands',DATA.length)+'<div class="section">Levels</div>'+
+ versions.map(v=>`<details open><summary>${LEVELS[v]}</summary><div><button data-version="${v}" title="All ${LEVELS[v]} commands"><i>${v}</i><em>All ${LEVELS[v]}</em><span>${count(r=>r.version===v)}</span></button>${topics.filter(t=>DATA.find(r=>r.topic===t).version===v).map(t=>item(t,t.slice(0,2),t.slice(4),count(r=>r.topic===t))).join('')}</div></details>`).join('');
+$('foot').textContent=`${versions.length} levels · ${topics.length} topics · ${DATA.length} commands`;
+$('cards').innerHTML=[['Topics',topics.length],['Commands',DATA.length]].map(([l,n])=>`<div class="card"><b>${n}</b><span>${l}</span></div>`).join('');
+// Dashboard table: one row per topic, ordered and grouped by the Java version that introduced it.
+const versionOf=t=>DATA.find(r=>r.topic===t).version;
+const ordered=[...topics].sort((a,b)=>versionOf(a)-versionOf(b));
+function renderDash(){
+ $('topicBody').innerHTML=versions.map(v=>{
+  const list=ordered.filter(t=>versionOf(t)===v),shut=collapsed.has(v);
+  const bar=`<tr class="vbar"><td colspan="4">${foldButton(v,DATA.filter(r=>r.version===v).length)}</td></tr>`;
+  if(shut)return bar;
+  return bar+list.map((t,i)=>{
+   const g=DATA.filter(r=>r.topic===t);
+   const cell=i?'':`<td class="ver" rowspan="${list.length}">Level ${v}<small>${LEVELS[v]}</small>${badge(v)}</td>`;
+   return `<tr>${cell}<td>${tw('foldt',t,shutTopics.has(t))}<button class="topic-link" data-topic="${esc(t)}">${esc(t)}</button></td><td>${shutTopics.has(t)?`<span class="topic-summary">subtopics hidden</span>`:`<div class="topic-summary">${g.map(r=>`<div>${esc(r.id)} ${esc(r.subtopic)}</div>`).join('')}</div>`}</td><td>${g.length} commands</td></tr>`;
+  }).join('');
+ }).join('');
+}
+function redraw(){renderDash();render()}
+const clearFolds=()=>{collapsed.clear();shutTopics.clear();shutRows.clear()};
+function setCode(open){allOpen=open;setView(view)}
+// Collapsing one level opens the levels above it, so the result is always visible.
+const ALL={
+ all:shut=>{clearFolds();if(shut)versions.forEach(v=>collapsed.add(v));sideFold(shut);setCards(shut);allOpen=!shut;redraw()},
+ v:shut=>{collapsed.clear();if(shut)versions.forEach(v=>collapsed.add(v));redraw()},
+ t:shut=>{collapsed.clear();shutTopics.clear();if(shut)topics.forEach(t=>shutTopics.add(t));redraw()},
+ r:shut=>{if(shut){collapsed.clear();shutTopics.clear();DATA.forEach(r=>shutRows.add(r.id))}else shutRows.clear();redraw()},
+ code:shut=>{setView('programs');setCode(!shut)},
+ side:shut=>{document.body.classList.remove('mini');sideFold(shut)},
+ cards:shut=>{setView('topics');setCards(shut)}
+};
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>ALL[b.dataset.all](!!b.dataset.shut)));
+const sideFold=shut=>document.querySelectorAll('#side details').forEach(d=>d.open=!shut);
+function setCards(shut){document.body.classList.toggle('nocards',shut);$('cardToggle').textContent=(shut?'▸':'▾')+' Summary'}
+$('sideOpen').addEventListener('click',()=>sideFold(false));
+$('sideClose').addEventListener('click',()=>sideFold(true));
+$('cardToggle').addEventListener('click',()=>setCards(!document.body.classList.contains('nocards')));
+$('headToggle').addEventListener('click',()=>{const slim=document.body.classList.toggle('slim');$('headToggle').textContent=slim?'▼ Show toolbar':'▲ Hide toolbar'});
+for(const id of ['tbody','topicBody'])$(id).addEventListener('click',e=>{
+ const b=e.target.closest('.fold');if(!b)return;
+ const {fold,foldt,foldr}=b.dataset,[set,key]=fold?[collapsed,fold]:foldt?[shutTopics,foldt]:[shutRows,foldr];
+ set.has(key)?set.delete(key):set.add(key);redraw();
+});
+$('dash').addEventListener('click',()=>setView('topics'));
+$('menu').addEventListener('click',()=>{document.body.classList.toggle('mini');if(view==='programs')measure()});
+$('menuSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('#side details').forEach(d=>{
+  let any=false;
+  d.querySelectorAll('button').forEach(x=>{const hit=(x.title+' '+d.firstElementChild.textContent).toLowerCase().includes(q);x.style.display=hit?'':'none';any=any||hit});
+  d.style.display=any?'':'none';if(q)d.open=true;
+ });
+});
+function crumbs(){$('crumb').innerHTML='Home / <b>'+esc(view==='topics'?'Dashboard':topicFilter.value||'All commands')+'</b>';
+ document.querySelectorAll('#side button').forEach(x=>x.classList.toggle('active',view==='topics'?x.id==='dash':x.dataset.version?x.dataset.version===$('versionFilter').value:x.dataset.topic===topicFilter.value&&!(x.dataset.topic===''&&$('versionFilter').value)));
+ if(view!=='topics'&&$('versionFilter').value&&!topicFilter.value)$('crumb').innerHTML='Home / <b>'+LEVELS[$('versionFilter').value]+'</b>';}
+
+function visibleRows(){
+ const q=$('search').value.toLowerCase(),t=topicFilter.value,d=$('difficulty').value;
+ return DATA.filter(r=>(!q||[r.id,r.topic,r.subtopic,r.concept,r.syntax,r.why].join(' ').toLowerCase().includes(q))&&(!t||r.topic===t)&&(!d||r.difficulty===d)&&(!$('versionFilter').value||r.version===$('versionFilter').value));
+}
+// Colours Java source: comments, strings, commands, keywords, type names and numbers.
+const TOKEN=/(--.*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*')|((?!))|\b(select|from|where|group|by|having|order|join|inner|left|right|full|outer|cross|on|and|or|not|in|exists|between|like|is|null|insert|into|values|update|set|delete|merge|create|alter|drop|truncate|table|view|index|sequence|synonym|constraint|primary|foreign|key|references|unique|check|default|distinct|union|all|intersect|minus|case|when|then|else|end|as|with|over|partition|fetch|first|next|rows|only|offset|commit|rollback|savepoint|grant|revoke|declare|begin|exception|loop|for|while|if|elsif|exit|cursor|open|close|procedure|function|package|body|trigger|return|replace|type|record|bulk|collect|forall|raise|pragma|out|execute|immediate|using|before|after|each|row|of|matched|asc|desc|nulls|last|connect|start|prior|pivot)\b|((?!))|\b(\d[\w.]*)/gi;
+function paint(text){
+ let out='',last=0;
+ for(const m of text.matchAll(TOKEN)){
+  const type=['c','s','a','k','t','n'][m.slice(1).findIndex(g=>g!==undefined)];
+  out+=esc(text.slice(last,m.index))+`<span class="${type}">${esc(m[0])}</span>`;last=m.index+m[0].length;
+ }
+ return out+esc(text.slice(last));
+}
+// Syntax lines lose the padding used to line up comments in the source.
+const tidy=text=>text.replace(/(\S)[ \t]{2,}/g,'$1 ');
+const box=(tag,cls,text,copy)=>`<${tag} class="${cls} clip">${cls==='syntax'?paint(tidy(text)):cls===''?paint(text):esc(text)}</${tag}><div class="bar"><button class="more">⋯ Show more</button>${copy?`<button class="copy" data-id="${copy}">Copy</button>`:''}</div>`;
+function render(){
+ const found=visibleRows(),full=isFull();
+ // Full view drops the Topic and Difficulty columns: topics become heading rows.
+ $('headRow').innerHTML=['Level','Topic','Command','What it does','Code snippet','Explanation'].filter((h,i)=>!full||i>1).map(h=>`<th>${h}</th>`).join('');
+ document.querySelectorAll('col.c0,col.c1,col.c7').forEach(c=>c.style.display=full?'none':'');
+ let previous=null,previousVersion=null;
+ tbody.innerHTML=[...new Set(found.map(r=>r.version))].map(version=>{
+  const all=found.filter(r=>r.version===version);
+  const bar=`<tr class="vbar"><td colspan="${full?4:6}">${foldButton(version,all.length)}</td></tr>`;
+  if(collapsed.has(version))return bar;
+  // A collapsed topic takes one line, so rowspans count lines rather than programs.
+  const byTopic=[...new Set(all.map(r=>r.topic))].map(t=>{const list=all.filter(r=>r.topic===t),shut=shutTopics.has(t);return {t,list,shut,lines:shut?1:list.length}});
+  const height=byTopic.reduce((n,g)=>n+g.lines,0);
+  return bar+byTopic.map((g,gi)=>{
+   const head=tw('foldt',g.t,g.shut)+esc(g.t);
+   const lines=(g.shut?[null]:g.list).map((r,i)=>{
+    let first='';
+    if(!full){
+     if(!gi&&!i)first+=`<td class="ver" rowspan="${height}"><div>Level ${version}<small>${LEVELS[version]}</small>${badge(version)}</div></td>`;
+     if(!i)first+=`<td class="topic" rowspan="${g.lines}"><span>${head}</span></td>`;
+    }
+    if(!r)return full?'':`<tr>${first}<td class="stub" colspan="4">${g.list.length} commands hidden</td></tr>`;
+    const shut=shutRows.has(r.id),diff=`<span class="diff ${r.difficulty}">${r.difficulty}</span>`;
+    const name=`<td class="subtopic">${tw('foldr',r.id,shut)}<span class="id">${r.id}</span> ${esc(r.subtopic)}${!shut&&r.tag?`<br><span class="tag">${esc(r.tag)}</span>`:''}</td>`;
+    if(shut)return `<tr>${first}${name}<td class="stub" colspan="3">${esc(r.concept)}</td></tr>`;
+    return `<tr>${first}${name}<td>${box('div','about',r.concept)}</td><td>${box('pre','',r.example,r.id)}</td><td>${box('div','about',r.why)}</td></tr>`;
+   }).join('');
+   return (full?`<tr class="group"><td colspan="4">${head} · ${g.list.length} commands</td></tr>`:'')+lines;
+  }).join('');
+ }).join('');
+ $('empty').style.display=found.length?'none':'block';
+ $('dataTable').style.display=found.length?'table':'none';
+ $('stats').textContent=`${found.length} of ${DATA.length} commands · ${topics.length} topics`;
+ crumbs();
+ measure();
+}
+function setMore(button,open){
+ const el=button.parentElement.previousElementSibling;
+ el.classList.toggle('open',open);button.textContent=open?'▲ Show less':'⋯ Show more';
+}
+// Show the "more" button only where content is really cut off.
+function measure(){
+ const all=[...tbody.querySelectorAll('.clip')];
+ all.forEach(el=>el.classList.remove('open','cut'));
+ const cut=all.map(el=>el.scrollHeight>el.clientHeight+2);
+ all.forEach((el,i)=>{
+  const b=el.nextElementSibling.firstElementChild;
+  el.classList.toggle('cut',cut[i]);b.style.visibility=cut[i]?'visible':'hidden';
+  if(cut[i])setMore(b,allOpen);
+ });
+}
+function setView(v){
+ view=v;
+ $('topicPanel').style.display=v==='topics'?'block':'none';
+ $('programPanel').style.display=v==='topics'?'none':'block';
+ document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));
+ if(v==='programs')measure();
+ crumbs();
+}
+function pick(topic,version=''){topicFilter.value=topic;$('versionFilter').value=version;clearFolds();renderDash();setView('programs');render();$('programPanel').scrollTop=0}
+function setFull(on){
+ document.body.classList.toggle('full',on);
+ $('full').textContent=on?'✕ Exit full':'⛶ Show full';
+ if(on){setView('programs');document.documentElement.requestFullscreen?.().catch(()=>{})}
+ else if(document.fullscreenElement)document.exitFullscreen();
+ render();
+}
+async function copyText(button,text){
+ const label=button.textContent;
+ try{await navigator.clipboard.writeText(text);button.textContent='Copied'}catch{button.textContent='Copy failed'}
+ setTimeout(()=>button.textContent=label,1000);
+}
+$('search').addEventListener('input',()=>{clearFolds();setView('programs');render()});
+topicFilter.addEventListener('change',()=>pick(topicFilter.value));
+$('versionFilter').addEventListener('change',()=>pick('',$('versionFilter').value));
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-version]');if(b)pick('',b.dataset.version)});
+$('difficulty').addEventListener('change',()=>{setView('programs');render()});
+$('reset').addEventListener('click',()=>{$('search').value='';$('difficulty').value='';pick('')});
+$('full').addEventListener('click',()=>setFull(!isFull()));
+for(const id of ['side','topicBody'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(b)pick(b.dataset.topic)});
+document.querySelectorAll('.view-tab').forEach(t=>t.addEventListener('click',()=>setView(t.dataset.view)));
+tbody.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.classList.contains('fold'))return;
+ if(b.classList.contains('copy'))copyText(b,DATA.find(r=>r.id===b.dataset.id).example);
+ else setMore(b,!b.parentElement.previousElementSibling.classList.contains('open'));
+});
+$('copyVisible').addEventListener('click',()=>{
+ const cell=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+ copyText($('copyVisible'),visibleRows().filter(r=>!collapsed.has(r.version)&&!shutTopics.has(r.topic)).map(r=>[LEVELS[r.version],r.id,r.topic,r.subtopic,r.concept,r.example,r.why].map(cell).join('\t')).join('\n'));
+});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&isFull())setFull(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull())setFull(false)});
+let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(view==='programs'&&!allOpen)measure()},200)});
+setView('programs');redraw();
+</script>
+</body></html>
